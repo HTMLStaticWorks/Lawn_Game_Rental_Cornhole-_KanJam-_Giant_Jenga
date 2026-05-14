@@ -2,8 +2,8 @@
 
 :root {
     --primary-bg: #fffdf5;
-    --secondary-bg: #fff3d6;
-    --card-bg: #ffffff;
+    --secondary-bg: #fde68a;
+    --card-bg: #fef9e7;
     --sunflower-yellow: #facc15;
     --sky-orange: #fb923c;
     --turquoise-splash: #06b6d4;
@@ -18,6 +18,10 @@
 }
 
 /* Base Styles */
+html {
+    overflow-x: clip;
+}
+
 body {
     font-family: var(--font-main);
     background-color: var(--primary-bg);
@@ -45,10 +49,22 @@ a {
     padding: 1rem 0;
     transition: var(--transition);
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    width: 100%;
 }
 
-.navbar-custom.sticky-top {
+.navbar-custom.navbar-scrolled {
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Fix for content hidden behind fixed navbar on subpages */
+header.section-padding:first-of-type,
+section.section-padding:first-of-type {
+    padding-top: 120px !important;
 }
 
 .nav-link {
@@ -183,6 +199,7 @@ a {
     margin-bottom: 1.5rem;
     background: linear-gradient(135deg, var(--text-main) 30%, var(--sky-orange));
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -351,4 +368,46 @@ footer {
     transform: translateY(-5px) scale(1.1);
     box-shadow: 0 15px 30px rgba(0,0,0,0.2);
     color: var(--sunflower-yellow);
+}
+
+/* Global Link Hover */
+.hover-highlight {
+    transition: color 0.3s ease;
+    text-decoration: none;
+    color: var(--sky-orange) !important;
+}
+.hover-highlight:hover {
+    color: var(--playful-red) !important;
+}
+/* Mobile Nav Buttons */
+@media (max-width: 991.98px) {
+    .navbar-collapse .btn-festival {
+        font-size: 0.85rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Prevent horizontal overflow on all screen sizes */
+@media (max-width: 991.98px) {
+    .container,
+    .container-fluid,
+    section,
+    header,
+    footer {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Fix wide hero sections */
+    .hero-section,
+    .hero-sec,
+    [class*='hero'] {
+        max-width: 100vw;
+        overflow: clip;
+    }
 }

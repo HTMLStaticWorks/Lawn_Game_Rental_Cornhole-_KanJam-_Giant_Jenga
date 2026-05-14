@@ -4,12 +4,184 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delivery Zones | Lawn Fun Entertainment</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        /* Timeline Roadmap */
+        .roadmap-wrap {
+            position: relative;
+            padding: 4rem 0;
+        }
+        .timeline-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: rgba(15, 23, 42, 0.1);
+            transform: translateX(-50%);
+        }
+        .truck-path {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            transition: top 0.1s ease-out;
+        }
+        .truck-icon {
+            font-size: 3rem;
+            color: var(--sunflower-yellow);
+            filter: drop-shadow(0 5px 15px rgba(250, 204, 21, 0.4));
+        }
+        .roadmap-item {
+            margin-bottom: 6rem;
+            position: relative;
+            z-index: 2;
+        }
+        .roadmap-content {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 2.5rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            width: 45%;
+            transition: all 0.5s ease;
+        }
+        .roadmap-item:nth-child(even) .roadmap-content {
+            margin-left: auto;
+        }
+        .roadmap-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: var(--sunflower-yellow);
+            border-radius: 50%;
+            border: 4px solid var(--secondary-bg);
+            box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2);
+        }
+
+        @media (max-width: 991px) {
+            .timeline-line {
+                left: 20px;
+            }
+            .truck-path {
+                left: 20px;
+            }
+            .roadmap-dot {
+                left: 20px;
+            }
+            .roadmap-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+                padding: 1.5rem;
+                text-align: center;
+            }
+            .roadmap-item {
+                margin-bottom: 3rem;
+            }
+        }
+
+        /* Beyond Map Section */
+        .beyond-card {
+            background: linear-gradient(135deg, var(--turquoise-splash), var(--sky-orange));
+            border-radius: 4rem;
+            padding: 5rem;
+            color: white;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        @media (max-width: 768px) {
+            .beyond-card {
+                padding: 3rem 1.5rem;
+                border-radius: 2.5rem;
+            }
+            .beyond-card h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Precision Delivery HUD */
+        .hud-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('assets/images/delivery-precision.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-radius: 4rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--sunflower-yellow), transparent);
+            animation: scan-vertical 5s linear infinite;
+            z-index: 10;
+            opacity: 0.5;
+        }
+        @keyframes scan-vertical {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        .hud-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 2.5rem;
+            border-radius: 2.5rem;
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+        body[data-theme='light'] .hud-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        body[data-theme='light'] .hud-stat {
+            color: #0f172a;
+        }
+        body[data-theme='light'] .hud-label {
+            color: #64748b;
+        }
+        .hud-card:hover {
+            border-color: var(--sunflower-yellow);
+            transform: translateY(-10px);
+        }
+        .hud-stat {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--sunflower-yellow);
+            display: block;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            word-wrap: break-word;
+        }
+        @media (max-width: 576px) {
+            .hud-stat {
+                font-size: 2.2rem;
+            }
+        }
+        .hud-label {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+    </style>
 </head>
 <body data-theme="light">
-    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <nav class="navbar navbar-expand-xl navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="index.html">
                 <i class="bi bi-balloon-heart-fill"></i>
@@ -20,62 +192,239 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
                     <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
-                    <li class="nav-item"><a class="nav-link" href="delivery-zones.html">Zones</a></li>
-                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="delivery-zones.html">Zones</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                                    <li class="nav-item d-lg-none mt-2">
+                        <div class="d-flex gap-2 px-2 pb-2">
+                            <button class="btn btn-festival btn-primary-fest flex-fill" onclick="location.href='login.html'">Login</button>
+                            <button class="btn btn-festival btn-secondary-fest flex-fill" onclick="location.href='booking.html'">Book Now</button>
+                        </div>
+                    </li>
                 </ul>
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
+                    <button class="btn btn-festival btn-secondary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                     <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
                     <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
                 </div>
             </div>
         </div>
     </nav>
-    <header class="section-padding text-center" style="padding-top: 150px; background: var(--secondary-bg);">
+    <header class="section-padding text-center" style="background: var(--secondary-bg); border-radius: 0 0 5rem 5rem;">
         <div class="container"><h1>Where We Deliver</h1><p class="lead">We bring the fun to you, wherever the party is.</p></div>
     </header>
     <section class="section-padding">
         <div class="container">
             <div class="row g-4">
-                <div class="col-lg-4">
-                    <div class="game-card border-success">
-                        <h4 class="text-success"><i class="bi bi-geo-alt-fill me-2"></i> Zone 1: Core</h4>
+                <div class="col-lg-4 text-center">
+                    <div class="game-card border-success h-100">
+                        <h4 class="text-success justify-content-center d-flex align-items-center"><i class="bi bi-geo-alt-fill me-2"></i> Zone 1: Core</h4>
                         <p>0-15 miles from Warehouse</p>
                         <h5 class="fw-bold">FREE Delivery</h5>
                         <p class="small text-muted">Includes: Downtown, Midtown, North Hills.</p>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="game-card border-warning">
-                        <h4 class="text-warning"><i class="bi bi-geo-alt-fill me-2"></i> Zone 2: Metro</h4>
+                <div class="col-lg-4 text-center">
+                    <div class="game-card border-warning h-100">
+                        <h4 class="text-warning justify-content-center d-flex align-items-center"><i class="bi bi-geo-alt-fill me-2"></i> Zone 2: Metro</h4>
                         <p>15-30 miles from Warehouse</p>
                         <h5 class="fw-bold">$25 Delivery Fee</h5>
                         <p class="small text-muted">Includes: Westside, South Valley, Oak Park.</p>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="game-card border-danger">
-                        <h4 class="text-danger"><i class="bi bi-geo-alt-fill me-2"></i> Zone 3: Greater</h4>
+                <div class="col-lg-4 text-center">
+                    <div class="game-card border-danger h-100">
+                        <h4 class="text-danger justify-content-center d-flex align-items-center"><i class="bi bi-geo-alt-fill me-2"></i> Zone 3: Greater</h4>
                         <p>30-50 miles from Warehouse</p>
                         <h5 class="fw-bold">$50 Delivery Fee</h5>
                         <p class="small text-muted">Includes: Lake District, Forest Heights, Riverview.</p>
                     </div>
                 </div>
             </div>
-            <div class="mt-5 p-5 rounded-5 bg-light text-center">
-                <h3>Interactive Map Placeholder</h3>
-                <div style="height: 400px; background: #eee; border-radius: 2rem; display: flex; align-items: center; justify-content: center;">
-                    <span class="text-muted">[ Google Maps Integration Here ]</span>
+            <div class="hud-section p-5 shadow-2xl mt-5">
+                <div class="scan-line"></div>
+                <div class="position-relative z-index-2 py-5 px-lg-5">
+                    <div class="row align-items-center mb-5 text-center text-lg-start">
+                        <div class="col-lg-8">
+                            <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill shadow-sm">System Status: Online</span>
+                            <h2 class="display-4 fw-bold text-white mb-0">Logistics Dashboard</h2>
+                        </div>
+                        <div class="col-lg-4 text-center text-lg-end mt-4 mt-lg-0">
+                            <div class="text-white opacity-50 small tracking-widest">COORDINATES: 35.7796° N, 78.6382° W</div>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-4 text-center text-lg-start">
+                        <div class="col-lg-4">
+                            <div class="hud-card">
+                                <div class="hud-label">Route Optimization</div>
+                                <div class="hud-stat">100%</div>
+                                <p class="text-muted small mb-0">AI-driven routing for zero-delay delivery windows.</p>
+                                <div class="progress mt-4 mx-auto mx-lg-0" style="height: 4px; background: rgba(255,255,255,0.1);">
+                                    <div class="progress-bar bg-warning" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="hud-card">
+                                <div class="hud-label">Quality Protocol</div>
+                                <div class="hud-stat">VERIFIED</div>
+                                <p class="text-muted small mb-0">Multi-point inspection of every game board before deployment.</p>
+                                <div class="progress mt-4 mx-auto mx-lg-0" style="height: 4px; background: rgba(255,255,255,0.1);">
+                                    <div class="progress-bar bg-info" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="hud-card">
+                                <div class="hud-label">Arrival Accuracy</div>
+                                <div class="hud-stat">99.8%</div>
+                                <p class="text-muted small mb-0">Industry-leading on-time delivery rate across all zones.</p>
+                                <div class="progress mt-4 mx-auto mx-lg-0" style="height: 4px; background: rgba(255,255,255,0.1);">
+                                    <div class="progress-bar bg-success" style="width: 99%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5 pt-4 text-center">
+                        <button class="btn btn-festival btn-primary-fest px-5 py-3">Book Your Guaranteed Slot</button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Section: The Delivery Roadmap -->
+    <section class="section-padding" style="background: var(--secondary-bg); border-radius: 5rem;">
+        <div class="container">
+            <div class="section-title">
+                <span class="text-info">Process</span>
+                <h2>The Journey of Joy</h2>
+            </div>
+            <div class="roadmap-wrap mt-5">
+                <div class="timeline-line"></div>
+                <div class="truck-path" id="delivery-truck">
+                    <i class="bi bi-truck truck-icon"></i>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>1. Order Confirmed</h4>
+                        <p>We verify your address and coordinate with our routing team for the most efficient path.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>2. Game Inspection</h4>
+                        <p>Every board and block is hand-sanitized and checked for "tournament grade" quality before loading.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>3. Real-Time Tracking</h4>
+                        <p>Receive a text with a live tracking link as our truck leaves the warehouse. No more waiting games.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-content">
+                        <h4>4. White-Glove Setup</h4>
+                        <p>We don't just drop off; we set up exactly where you want and ensure everything is level and ready.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Beyond the Map -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="beyond-card shadow-lg">
+                <h2 class="display-4 fw-bold mb-4">Don't See Your Zone?</h2>
+                <p class="lead mb-5 mx-auto" style="max-width: 600px;">We often travel for large festivals, weddings, and corporate multi-day events. Tell us about your vision and let's make it happen.</p>
+                <a href="contact.html" class="btn btn-dark btn-lg rounded-pill px-5 py-3 fw-bold">Request Custom Delivery</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a class="footer-logo" href="#">
+                        <i class="bi bi-balloon-heart-fill text-warning"></i>
+                        <span class="text-dark">Lawn Fun</span>
+                    </a>
+                    <p class="text-muted">Premium outdoor entertainment and lawn game rentals for every occasion. Making your events unforgettable, one game at a time.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 footer-links">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="games.html">Our Games</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 footer-links">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="delivery-zones.html">Delivery Zones</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="text-muted">Get party planning tips and exclusive discounts.</p>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control rounded-pill-start border-warning" placeholder="Email address">
+                        <button class="btn btn-festival btn-primary-fest rounded-pill-end" type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5 border-warning opacity-25">
+            <div class="text-center text-muted small">
+                &copy; 2026 Lawn Fun Entertainment. All rights reserved.
+            </div>
+        </div>
+    </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
+    <script>
+        // Delivery Truck Scroll Animation
+        window.addEventListener('scroll', () => {
+            const truck = document.getElementById('delivery-truck');
+            const roadmap = document.querySelector('.roadmap-wrap');
+            if(!truck || !roadmap) return;
+
+            const roadmapTop = roadmap.offsetTop;
+            const roadmapHeight = roadmap.offsetHeight;
+            const scrollPos = window.scrollY + (window.innerHeight / 2);
+            
+            if (scrollPos > roadmapTop && scrollPos < roadmapTop + roadmapHeight) {
+                const progress = (scrollPos - roadmapTop) / roadmapHeight;
+                truck.style.top = (progress * 100) + '%';
+            }
+        });
+    </script>
 </body>
 </html>

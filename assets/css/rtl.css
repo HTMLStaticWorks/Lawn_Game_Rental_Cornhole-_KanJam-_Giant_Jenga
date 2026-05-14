@@ -28,3 +28,43 @@ body[dir='rtl'] .footer-links ul li a:hover {
     padding-left: 0;
     padding-right: 5px;
 }
+
+/* Fix logical classes in RTL (Input Group Pills) */
+body[dir='rtl'] .rounded-start-pill {
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-top-right-radius: 50rem !important;
+    border-bottom-right-radius: 50rem !important;
+}
+
+body[dir='rtl'] .rounded-end-pill {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-top-left-radius: 50rem !important;
+    border-bottom-left-radius: 50rem !important;
+}
+
+body[dir='rtl'] .border-start-0 {
+    border-left-width: 1px !important;
+    border-left-style: solid !important;
+    border-right: 0 !important;
+}
+
+body[dir='rtl'] .border-end-0 {
+    border-right-width: 1px !important;
+    border-right-style: solid !important;
+    border-left: 0 !important;
+}
+
+/* Fix checkboxes in RTL */
+body[dir='rtl'] .form-check {
+    padding-left: 0 !important;
+    padding-right: 1.5em !important;
+    text-align: right;
+}
+
+body[dir='rtl'] .form-check .form-check-input {
+    float: right !important;
+    margin-left: 0 !important;
+    margin-right: -1.5em !important;
+}

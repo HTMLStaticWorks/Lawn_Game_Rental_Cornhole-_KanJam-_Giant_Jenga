@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lawn Fun | Festival Experience & Social Games</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -19,44 +20,72 @@
         .hero-2 {
             min-height: 100vh;
             display: flex;
-            align-items: stretch;
+            align-items: center;
+            padding: 100px 8%;
+            background: linear-gradient(90deg, #0f172a 35%, rgba(15, 23, 42, 0.3) 100%), url('assets/images/hero-2-bg.png');
+            background-size: cover;
+            background-position: center;
+            position: relative;
             overflow: hidden;
         }
         
-        .hero-2-left {
-            flex: 1;
-            background: var(--sunflower-yellow);
-            display: flex;
-            align-items: center;
-            padding: 100px 5%;
-            position: relative;
+        .hero-2 .hero-content {
+            max-width: 800px;
+            z-index: 2;
         }
-        
-        .hero-2-right {
-            flex: 1.2;
-            background: url('assets/images/hero-2-bg.png');
-            background-size: cover;
-            background-position: center;
-            clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
-            display: none;
+
+        .hero-2 .hero-content h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
         }
-        
-        @media (min-width: 992px) {
-            .hero-2-right { display: block; }
+
+        .hero-2 .hero-content p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-2 .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            .hero-2 {
+                padding: 100px 5%;
+                background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 50%, rgba(15, 23, 42, 0.4) 100%), url('assets/images/hero-2-bg.png');
+                background-position: center;
+                text-align: center;
+                justify-content: center;
+            }
+            .hero-2 .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-2 .d-flex {
+                justify-content: center;
+            }
         }
         
         .floating-badge {
             position: absolute;
-            top: 10%;
-            right: -25px;
-            background: var(--turquoise-splash);
-            color: white;
-            padding: 1rem 2rem;
+            top: 20%;
+            right: 5%;
+            background: var(--sunflower-yellow);
+            color: #0f172a;
+            padding: 1rem 2.5rem;
             border-radius: 50px;
             font-weight: 800;
-            transform: rotate(10deg);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            z-index: 2;
+            box-shadow: 0 15px 35px rgba(250, 204, 21, 0.3);
+            z-index: 3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
         }
 
         .showcase-card {
@@ -96,12 +125,50 @@
         .showcase-card:hover img {
             transform: scale(1.1);
         }
+
+        /* Giant Games Section - Full Width & Animation */
+        .giant-card {
+            padding: 0 !important;
+            background: var(--card-bg) !important;
+            border: 1px solid var(--border-color) !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+            opacity: 0; /* For reveal animation */
+        }
+
+        .giant-card.revealed {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .giant-card .img-wrapper {
+            height: 280px;
+            border-radius: 0;
+            margin-bottom: 0;
+        }
+
+        .giant-card .card-content {
+            padding: 1.5rem;
+        }
+
+        .giant-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--sunflower-yellow) !important;
+            box-shadow: 0 20px 40px rgba(250, 204, 21, 0.15) !important;
+        }
+
+        .giant-card:hover .img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body data-theme="light">
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <nav class="navbar navbar-expand-xl navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="index.html">
                 <i class="bi bi-balloon-heart-fill"></i>
@@ -112,17 +179,23 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="home-2.html">Home 2</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
                     <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
                     <li class="nav-item"><a class="nav-link" href="delivery-zones.html">Zones</a></li>
-                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                                    <li class="nav-item d-lg-none mt-2">
+                        <div class="d-flex gap-2 px-2 pb-2">
+                            <button class="btn btn-festival btn-primary-fest flex-fill" onclick="location.href='login.html'">Login</button>
+                            <button class="btn btn-festival btn-secondary-fest flex-fill" onclick="location.href='booking.html'">Book Now</button>
+                        </div>
+                    </li>
                 </ul>
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
+                    <button class="btn btn-festival btn-secondary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                     <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
                     <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
                 </div>
@@ -132,18 +205,15 @@
 
     <!-- Hero Section 2 -->
     <header class="hero-2">
-        <div class="hero-2-left">
-            <div class="floating-badge d-none d-lg-block">SUMMER FEST 2026</div>
-            <div class="hero-content">
-                <h1 style="color: var(--text-main); -webkit-text-fill-color: var(--text-main);">Level Up Your Backyard Vibes</h1>
-                <p>Experience the ultimate outdoor social experience with our hand-crafted, premium game collections designed for maximum fun.</p>
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="booking.html" class="btn btn-festival btn-primary-fest">Book Your Vibe</a>
-                    <a href="games.html" class="btn btn-festival btn-outline-fest">See Collection</a>
-                </div>
+        <div class="floating-badge d-none d-lg-block">SUMMER FEST 2026</div>
+        <div class="hero-content text-center text-lg-start">
+            <h1>Level Up Your Backyard Vibes</h1>
+            <p>Experience the ultimate outdoor social experience with our hand-crafted, premium game collections designed for maximum fun.</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+                <a href="booking.html" class="btn btn-festival btn-primary-fest">Book Your Vibe</a>
+                <a href="games.html" class="btn btn-festival btn-outline-fest" style="color: white; border-color: white;">See Collection</a>
             </div>
         </div>
-        <div class="hero-2-right"></div>
     </header>
 
     <!-- Section 1: Backyard Party Showcase -->
@@ -156,7 +226,7 @@
             <div class="row g-4">
                 <div class="col-lg-6">
                     <div class="showcase-card shadow">
-                        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=800" alt="Backyard Social">
+                        <img src="assets/images/sunset-social.png" alt="Sunset Social">
                         <div class="showcase-overlay">
                             <h3>Sunset Socials</h3>
                             <p>Perfect for those golden hour gatherings with friends and family.</p>
@@ -165,7 +235,7 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="showcase-card shadow">
-                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd058a54d?auto=format&fit=crop&q=80&w=800" alt="Family Fun">
+                        <img src="assets/images/family-fun.png" alt="Family Fun">
                         <div class="showcase-overlay">
                             <h3>Family Game Day</h3>
                             <p>Engaging games that keep all ages entertained for hours.</p>
@@ -180,16 +250,16 @@
     <section class="section-padding" style="background: var(--secondary-bg);">
         <div class="container">
             <div class="row align-items-center flex-lg-row-reverse">
-                <div class="col-lg-6">
-                    <img src="https://images.unsplash.com/photo-1541534741688-6078c64b5913?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded-5 shadow-lg" alt="Tailgate">
+                <div class="col-lg-6 text-center mb-4 mb-lg-0">
+                    <img src="assets/images/tailgate.png" class="img-fluid rounded-5 shadow-lg mx-auto" alt="Tailgate">
                 </div>
-                <div class="col-lg-6 pe-lg-5">
-                    <div class="section-title text-start mb-4">
+                <div class="col-lg-6 pe-lg-5 text-center text-lg-start">
+                    <div class="section-title text-center text-lg-start mb-4">
                         <span>Gameday Ready</span>
                         <h2>Ultimate Tailgate Setup</h2>
                     </div>
                     <p>Take your gameday experience to the next level with our portable, high-durability game sets. Cornhole, KanJam, and more—ready for any parking lot or park.</p>
-                    <a href="games.html" class="btn btn-festival btn-secondary-fest mt-3">Shop Gameday Sets</a>
+                    <a href="games.html" class="btn btn-festival btn-secondary-fest mt-3 mx-auto mx-lg-0">Shop Gameday Sets</a>
                 </div>
             </div>
         </div>
@@ -229,39 +299,55 @@
     </section>
 
     <!-- Section 4: Giant Game Collection -->
-    <section class="section-padding bg-dark text-white">
+    <section class="section-padding">
         <div class="container">
             <div class="section-title">
                 <span class="text-warning">Go Big or Go Home</span>
-                <h2 class="text-white">Our Giant Game Vault</h2>
+                <h2>Our Giant Game Vault</h2>
             </div>
             <div class="row g-4">
                 <div class="col-lg-3 col-md-6">
-                    <div class="game-card bg-transparent border-secondary text-white">
-                        <img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&q=80&w=300" class="rounded-4 mb-3" alt="Giant Chess">
-                        <h5>Giant Chess</h5>
-                        <p class="small text-muted">Life-sized strategy for thinkers.</p>
+                    <div class="game-card giant-card" style="animation-delay: 0.1s;">
+                        <div class="img-wrapper">
+                            <img src="assets/images/giant-chess.png" alt="Giant Chess">
+                        </div>
+                        <div class="card-content text-center text-lg-start">
+                            <h5>Giant Chess</h5>
+                            <p class="small text-muted">Life-sized strategy for thinkers.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="game-card bg-transparent border-secondary text-white">
-                        <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&q=80&w=300" class="rounded-4 mb-3" alt="Giant Connect 4">
-                        <h5>Giant Connect 4</h5>
-                        <p class="small text-muted">Vertical fun for everyone.</p>
+                    <div class="game-card giant-card" style="animation-delay: 0.2s;">
+                        <div class="img-wrapper">
+                            <img src="assets/images/giant-connect4.png" alt="Giant Connect 4">
+                        </div>
+                        <div class="card-content text-center text-lg-start">
+                            <h5>Giant Connect 4</h5>
+                            <p class="small text-muted">Vertical fun for everyone.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="game-card bg-transparent border-secondary text-white">
-                        <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=300" class="rounded-4 mb-3" alt="Yard Pong">
-                        <h5>Yard Pong</h5>
-                        <p class="small text-muted">Party classic, supersized.</p>
+                    <div class="game-card giant-card" style="animation-delay: 0.3s;">
+                        <div class="img-wrapper">
+                            <img src="assets/images/yard-pong.png" alt="Yard Pong">
+                        </div>
+                        <div class="card-content text-center text-lg-start">
+                            <h5>Yard Pong</h5>
+                            <p class="small text-muted">Party classic, supersized.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="game-card bg-transparent border-secondary text-white">
-                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=300" class="rounded-4 mb-3" alt="Ring Toss">
-                        <h5>Premium Ring Toss</h5>
-                        <p class="small text-muted">Elegant carnival vibes.</p>
+                    <div class="game-card giant-card" style="animation-delay: 0.4s;">
+                        <div class="img-wrapper">
+                            <img src="assets/images/ring-toss.png" alt="Ring Toss">
+                        </div>
+                        <div class="card-content text-center text-lg-start">
+                            <h5>Premium Ring Toss</h5>
+                            <p class="small text-muted">Skill and luck in the sun.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -272,8 +358,8 @@
     <section class="section-padding">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-4">
-                    <div class="section-title text-start">
+                <div class="col-lg-4 text-center text-lg-start mb-4 mb-lg-0">
+                    <div class="section-title text-center text-lg-start">
                         <span>Loved by Many</span>
                         <h2>What the Party People Say</h2>
                     </div>
@@ -281,11 +367,13 @@
                 <div class="col-lg-8">
                     <div class="row g-4">
                         <div class="col-md-6">
-                            <div class="game-card">
-                                <p class="fst-italic">"The quality of the wood and the finish on the games was incredible. This isn't your cheap plastic stuff."</p>
+                            <div class="game-card text-center text-md-start d-flex flex-column align-items-center align-items-md-start">
+                                <p class="fst-italic">"The quality of the wood and the on the games was incredible. This isn't your cheap plastic stuff."</p>
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="rounded-circle bg-warning" style="width: 50px; height: 50px;"></div>
-                                    <div>
+                                    <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-person-fill text-white fs-4"></i>
+                                    </div>
+                                    <div class="text-start">
                                         <h6 class="mb-0">David K.</h6>
                                         <small class="text-muted">Event Planner</small>
                                     </div>
@@ -293,11 +381,13 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="game-card">
+                            <div class="game-card text-center text-md-start d-flex flex-column align-items-center align-items-md-start">
                                 <p class="fst-italic">"Customer service was top-notch. They handled everything from drop-off to pick-up."</p>
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="rounded-circle bg-info" style="width: 50px; height: 50px;"></div>
-                                    <div>
+                                    <div class="rounded-circle bg-info d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-person-fill text-white fs-4"></i>
+                                    </div>
+                                    <div class="text-start">
                                         <h6 class="mb-0">Amanda L.</h6>
                                         <small class="text-muted">Birthday Host</small>
                                     </div>
@@ -339,9 +429,7 @@
                 <div class="col-lg-2 footer-links">
                     <h5>Resources</h5>
                     <ul>
-                        <li><a href="setup-guide.html">Setup Guide</a></li>
                         <li><a href="delivery-zones.html">Delivery Zones</a></li>
-                        <li><a href="blog.html">Party Blog</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>

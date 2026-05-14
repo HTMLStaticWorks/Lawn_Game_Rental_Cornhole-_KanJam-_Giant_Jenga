@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Games | Lawn Fun Entertainment</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,11 +15,139 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        /* Section 1: The Vibe Vault */
+        .vibe-card {
+            height: 450px;
+            border-radius: 3rem;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .vibe-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+        .vibe-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem;
+            color: white;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .vibe-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+        .vibe-card:hover img {
+            transform: scale(1.1);
+        }
+        .vibe-card:hover .vibe-overlay {
+            opacity: 1;
+            transform: translateY(0);
+            background: linear-gradient(to top, var(--sunflower-yellow) 0%, rgba(250, 204, 21, 0.6) 100%);
+        }
+        .vibe-card:hover .vibe-overlay * {
+            color: #0f172a !important;
+        }
+        .vibe-tag {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Section 2: Game Anatomy */
+        .anatomy-section {
+            background: #0f172a;
+            color: white;
+            border-radius: 4rem;
+            overflow: hidden;
+            position: relative;
+        }
+        .anatomy-image-wrap {
+            position: relative;
+            height: 100%;
+            min-height: 400px;
+        }
+        .anatomy-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.3) contrast(1.1);
+        }
+        .spec-item {
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .spec-item.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .spec-label {
+            color: var(--sunflower-yellow);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .spec-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: block;
+        }
+        .pulse-badge {
+            width: 120px;
+            height: 120px;
+            background: var(--sunflower-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 900;
+            color: #0f172a;
+            font-size: 0.9rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-yellow 2s infinite;
+            z-index: 5;
+        }
+        @keyframes pulse-yellow {
+            0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); transform: translate(-50%, -50%) scale(1); }
+            70% { box-shadow: 0 0 0 30px rgba(250, 204, 21, 0); transform: translate(-50%, -50%) scale(1.05); }
+            100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
 </head>
 <body data-theme="light">
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <nav class="navbar navbar-expand-xl navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="index.html">
                 <i class="bi bi-balloon-heart-fill"></i>
@@ -29,17 +158,23 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="games.html">Games</a></li>
                     <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
                     <li class="nav-item"><a class="nav-link" href="delivery-zones.html">Zones</a></li>
-                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                                    <li class="nav-item d-lg-none mt-2">
+                        <div class="d-flex gap-2 px-2 pb-2">
+                            <button class="btn btn-festival btn-primary-fest flex-fill" onclick="location.href='login.html'">Login</button>
+                            <button class="btn btn-festival btn-secondary-fest flex-fill" onclick="location.href='booking.html'">Book Now</button>
+                        </div>
+                    </li>
                 </ul>
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
+                    <button class="btn btn-festival btn-secondary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                     <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
                     <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
                 </div>
@@ -48,7 +183,7 @@
     </nav>
 
     <!-- Header -->
-    <header class="section-padding text-center" style="background: var(--secondary-bg); padding-top: 150px;">
+    <header class="section-padding text-center" style="background: var(--secondary-bg);">
         <div class="container">
             <h1 class="display-3 fw-bold">Our Game Vault</h1>
             <p class="lead text-muted">Explore our curated collection of premium lawn games.</p>
@@ -61,17 +196,17 @@
             <div class="row g-4">
                 <!-- Cornhole -->
                 <div class="col-lg-4 col-md-6">
-                    <div class="game-card">
+                    <div class="game-card text-center text-lg-start">
                         <div class="img-wrapper">
                             <img src="assets/images/cornhole.png" alt="Cornhole">
                         </div>
                         <h3>Pro Cornhole</h3>
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap justify-content-center justify-content-lg-between align-items-center gap-2 mb-3">
                             <span class="badge bg-warning text-dark">Most Popular</span>
                             <span class="fw-bold text-orange">$45 / Day</span>
                         </div>
                         <p class="text-muted">High-quality wooden boards with professional grade bags. Perfect for any outdoor event.</p>
-                        <a href="game-details.html" class="btn btn-festival btn-primary-fest w-100">View Game Details</a>
+                        <a href="booking.html" class="btn btn-festival btn-primary-fest w-100">Rent Now</a>
                     </div>
                 </div>
                 <!-- Giant Jenga -->
@@ -86,14 +221,14 @@
                             <span class="fw-bold text-orange">$35 / Day</span>
                         </div>
                         <p class="text-muted">Towering fun that stands over 3 feet tall at the start. Reaches up to 5 feet!</p>
-                        <a href="game-details.html" class="btn btn-festival btn-primary-fest w-100">View Game Details</a>
+                        <a href="booking.html" class="btn btn-festival btn-primary-fest w-100">Rent Now</a>
                     </div>
                 </div>
                 <!-- KanJam -->
                 <div class="col-lg-4 col-md-6">
                     <div class="game-card">
                         <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&q=80&w=600" alt="KanJam">
+                            <img src="assets/images/kanjam.png" alt="KanJam">
                         </div>
                         <h3>KanJam</h3>
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -101,14 +236,14 @@
                             <span class="fw-bold text-orange">$25 / Day</span>
                         </div>
                         <p class="text-muted">The ultimate frisbee game. Fast-paced, competitive, and incredibly fun for teams.</p>
-                        <a href="game-details.html" class="btn btn-festival btn-primary-fest w-100">View Game Details</a>
+                        <a href="booking.html" class="btn btn-festival btn-primary-fest w-100">Rent Now</a>
                     </div>
                 </div>
                 <!-- Connect Four -->
                 <div class="col-lg-4 col-md-6">
                     <div class="game-card">
                         <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&q=80&w=600" alt="Connect Four">
+                            <img src="assets/images/connect4.png" alt="Giant Connect 4">
                         </div>
                         <h3>Giant Connect 4</h3>
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -116,14 +251,14 @@
                             <span class="fw-bold text-orange">$40 / Day</span>
                         </div>
                         <p class="text-muted">The vertical strategy game everyone knows and loves, super-sized for the outdoors.</p>
-                        <a href="game-details.html" class="btn btn-festival btn-primary-fest w-100">View Game Details</a>
+                        <a href="booking.html" class="btn btn-festival btn-primary-fest w-100">Rent Now</a>
                     </div>
                 </div>
                 <!-- Ring Toss -->
                 <div class="col-lg-4 col-md-6">
                     <div class="game-card">
                         <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=600" alt="Ring Toss">
+                            <img src="assets/images/ring-toss.png" alt="Ring Toss">
                         </div>
                         <h3>Premium Ring Toss</h3>
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -131,14 +266,14 @@
                             <span class="fw-bold text-orange">$20 / Day</span>
                         </div>
                         <p class="text-muted">Hand-painted wooden pins and rope rings. Elegant carnival-style fun for all ages.</p>
-                        <a href="game-details.html" class="btn btn-festival btn-primary-fest w-100">View Game Details</a>
+                        <a href="booking.html" class="btn btn-festival btn-primary-fest w-100">Rent Now</a>
                     </div>
                 </div>
                 <!-- Yard Pong -->
                 <div class="col-lg-4 col-md-6">
                     <div class="game-card">
                         <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=600" alt="Yard Pong">
+                            <img src="assets/images/yard-pong.png" alt="Yard Pong">
                         </div>
                         <h3>Giant Yard Pong</h3>
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -147,6 +282,91 @@
                         </div>
                         <p class="text-muted">Supersized beer pong without the mess. Includes 12 buckets and 2 heavy-duty balls.</p>
                         <a href="game-details.html" class="btn btn-festival btn-primary-fest w-100">View Game Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: The Vibe Vault -->
+    <section class="section-padding" style="background: var(--secondary-bg);">
+        <div class="container">
+            <div class="section-title text-center text-lg-start mb-5">
+                <span class="badge bg-warning mb-3 px-3 py-2 rounded-pill shadow-sm" style="color: #0f172a !important;">Choose Your Mood</span>
+                <h2>The Vibe Vault</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="vibe-card text-center text-lg-start">
+                        <img src="assets/images/vibe-family.png" alt="Family Fun">
+                        <span class="vibe-tag">Wholesome</span>
+                        <div class="vibe-overlay d-flex flex-column justify-content-center align-items-center align-items-lg-start text-center text-lg-start">
+                            <h3>Family Reunion</h3>
+                            <p>Low-impact, high-laugh games for all ages. Jenga, Connect 4, and Ring Toss.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="vibe-card text-center text-lg-start">
+                        <img src="assets/images/vibe-sunset.png" alt="Social Evening">
+                        <span class="vibe-tag">Social</span>
+                        <div class="vibe-overlay d-flex flex-column justify-content-center align-items-center align-items-lg-start text-center text-lg-start">
+                            <h3>Sunset Soiree</h3>
+                            <p>Elegant games that complement cocktails and conversation. Chess & Cornhole.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="vibe-card text-center text-lg-start">
+                        <img src="assets/images/vibe-tailgate.png" alt="High Energy">
+                        <span class="vibe-tag">Competitive</span>
+                        <div class="vibe-overlay d-flex flex-column justify-content-center align-items-center align-items-lg-start text-center text-lg-start">
+                            <h3>The Tailgate</h3>
+                            <p>Fast-paced, high-stakes competition. KanJam and Yard Pong.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Game Anatomy -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="anatomy-section">
+                <div class="row g-0">
+                    <div class="col-lg-6">
+                        <div class="anatomy-image-wrap">
+                            <img src="assets/images/cornhole.png" alt="Craftsmanship Detail">
+                            <div class="pulse-badge">PRO GRADE QUALITY</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-flex align-items-center justify-content-center text-center text-lg-start">
+                        <div class="p-4 p-lg-5">
+                            <h2 class="display-5 fw-bold mb-5">Anatomy of Quality</h2>
+                            
+                            <div class="spec-item mx-auto mx-lg-0">
+                                <span class="spec-label">Material</span>
+                                <span class="spec-value">Premium Baltic Birch Wood</span>
+                            </div>
+                            
+                            <div class="spec-item mx-auto mx-lg-0" style="transition-delay: 0.2s;">
+                                <span class="spec-label">Finish</span>
+                                <span class="spec-value">All-Weather UV Protective Gloss</span>
+                            </div>
+                            
+                            <div class="spec-item mx-auto mx-lg-0" style="transition-delay: 0.4s;">
+                                <span class="spec-label">Build Time</span>
+                                <span class="spec-value">12 Hours of Hand-Sanding per Set</span>
+                            </div>
+                            
+                            <div class="spec-item mx-auto mx-lg-0" style="transition-delay: 0.6s;">
+                                <span class="spec-label">Durability</span>
+                                <span class="spec-value">Rated for 1,000+ Game Sessions</span>
+                            </div>
+
+                            <button class="btn btn-festival btn-primary-fest mt-4 px-5 py-3 mx-auto mx-lg-0">Book This Quality</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -182,9 +402,7 @@
                 <div class="col-lg-2 footer-links">
                     <h5>Resources</h5>
                     <ul>
-                        <li><a href="setup-guide.html">Setup Guide</a></li>
                         <li><a href="delivery-zones.html">Delivery Zones</a></li>
-                        <li><a href="blog.html">Party Blog</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
@@ -208,5 +426,20 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JS -->
     <script src="assets/js/main.js"></script>
+    <script>
+        // Unique Reveal Animation for Anatomy Section
+        const anatomyObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.spec-item').forEach(item => {
+                        item.classList.add('revealed');
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const anatomySection = document.querySelector('.anatomy-section');
+        if(anatomySection) anatomyObserver.observe(anatomySection);
+    </script>
 </body>
 </html>

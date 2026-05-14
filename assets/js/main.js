@@ -39,9 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.querySelector('.navbar-custom');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
-            navbar.classList.add('sticky-top');
+            navbar.classList.add('navbar-scrolled');
         } else {
-            navbar.classList.remove('sticky-top');
+            navbar.classList.remove('navbar-scrolled');
         }
     });
 
@@ -133,5 +133,18 @@ document.addEventListener('DOMContentLoaded', () => {
             top: 0,
             behavior: 'smooth'
         });
+    });
+
+    // Scroll Reveal Animation for Giant Games
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.giant-card').forEach(card => {
+        revealObserver.observe(card);
     });
 });

@@ -4,12 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Your Event | Lawn Fun Entertainment</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    <style>
+        .waiver-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .waiver-scroll::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+        }
+        .waiver-scroll::-webkit-scrollbar-thumb {
+            background: var(--sunflower-yellow);
+            border-radius: 10px;
+        }
+        body[data-theme='dark'] .btn-close {
+            filter: invert(1) grayscale(1) brightness(20);
+        }
+        body[data-theme='dark'] .accordion-button::after {
+            filter: invert(1) brightness(2);
+        }
+        body[data-theme='dark'] .accordion-button {
+            color: #ffffff !important;
+        }
+        body[data-theme='dark'] .modal-content .text-muted {
+            color: rgba(255,255,255,0.6) !important;
+        }
+    </style>
 </head>
 <body data-theme="light">
-    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <nav class="navbar navbar-expand-xl navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="index.html">
                 <i class="bi bi-balloon-heart-fill"></i>
@@ -20,28 +48,34 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
                     <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
                     <li class="nav-item"><a class="nav-link" href="delivery-zones.html">Zones</a></li>
-                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                                    <li class="nav-item d-lg-none mt-2">
+                        <div class="d-flex gap-2 px-2 pb-2">
+                            <button class="btn btn-festival btn-primary-fest flex-fill" onclick="location.href='login.html'">Login</button>
+                            <button class="btn btn-festival btn-secondary-fest flex-fill" onclick="location.href='booking.html'">Book Now</button>
+                        </div>
+                    </li>
                 </ul>
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
+                    <button class="btn btn-festival btn-secondary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                     <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
                     <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
                 </div>
             </div>
         </div>
     </nav>
-    <section class="section-padding" style="padding-top: 150px;">
+    <section class="section-padding" style="padding-top: 20px;">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <div class="game-card p-5 shadow-lg border-0" style="background: white;">
+                    <div class="game-card p-3 p-md-5 shadow-lg border-0">
                         <h2 class="fw-bold mb-4">Reserve Your Fun</h2>
                         <form id="booking-form">
                             <div class="row g-3">
@@ -71,7 +105,7 @@
                                     <textarea class="form-control rounded-4 border-warning p-3" rows="3" placeholder="Street, City, Zip Code"></textarea>
                                 </div>
                                 <div class="col-12 mt-4">
-                                    <div class="p-4 rounded-4 bg-light border border-warning">
+                                    <div class="p-4 rounded-4 border border-warning" style="background: var(--secondary-bg);">
                                         <h5 class="fw-bold">Payment Summary</h5>
                                         <div class="d-flex justify-content-between mb-2"><span>Wedding Package</span><span>$199.00</span></div>
                                         <div class="d-flex justify-content-between mb-2"><span>Deposit (Non-refundable)</span><span>$50.00</span></div>
@@ -82,9 +116,17 @@
                                 <div class="col-12 mt-4">
                                     <div class="form-check mb-4">
                                         <input class="form-check-input" type="checkbox" id="waiver" required>
-                                        <label class="form-check-label" for="waiver">I agree to the <a href="damage-waiver.html" target="_blank">Damage Waiver</a> terms.</label>
+                                        <label class="form-check-label" for="waiver">I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#waiverModal">Damage Waiver</a> terms.</label>
                                     </div>
                                     <button type="submit" class="btn btn-festival btn-primary-fest w-100 py-3 fs-5">Secure My Booking</button>
+                                    
+                                    <!-- Secure Checkout Badges -->
+                                    <div class="mt-4 text-center">
+                                        <div class="d-flex align-items-center justify-content-center gap-3 opacity-50 small">
+                                            <span><i class="bi bi-shield-lock-fill me-1"></i> SSL SECURE</span>
+                                            <span class="border-start ps-3"><i class="bi bi-credit-card-2-back-fill me-1"></i> INSTANT DEPOSIT</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </form>
@@ -93,6 +135,198 @@
             </div>
         </div>
     </section>
+
+    <!-- Section: What Happens Next? -->
+    <section class="section-padding" style="background: var(--secondary-bg); border-radius: 5rem 5rem 0 0;">
+        <div class="container">
+            <div class="section-title">
+                <span class="text-info">Process</span>
+                <h2>What Happens Next?</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="game-card p-4 h-100 text-center text-lg-start">
+                        <div class="d-flex flex-column flex-lg-row align-items-center align-items-lg-start gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="bg-primary-subtle text-primary rounded-circle p-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-wallet2 fs-3"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="mb-3">Deposit & Confirmation</h4>
+                                <p class="text-muted">Once you pay the <strong>$50 non-refundable deposit</strong>, your date is officially locked in! You'll receive an instant confirmation email with your rental dashboard link.</p>
+                                <div class="d-flex flex-column align-items-center align-items-lg-start">
+                                    <ul class="list-unstyled small mt-3 text-start mb-0">
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Instant Date Locking</li>
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Applied to Total Balance</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="game-card p-4 h-100 text-center text-lg-start">
+                        <div class="d-flex flex-column flex-lg-row align-items-center align-items-lg-start gap-4">
+                            <div class="flex-shrink-0">
+                                <div class="bg-warning-subtle text-warning rounded-circle p-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                                    <i class="bi bi-tools fs-3"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="mb-3">Prep for the Fun</h4>
+                                <p class="text-muted">Before the big day, make sure your lawn is ready! We've prepared a comprehensive guide to help you choose the best spot and ensure safety.</p>
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#setupModal" class="btn btn-link text-warning p-0 fw-bold mt-2">Open Setup Guide <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a class="footer-logo" href="#">
+                        <i class="bi bi-balloon-heart-fill text-warning"></i>
+                        <span class="text-dark">Lawn Fun</span>
+                    </a>
+                    <p class="text-muted">Premium outdoor entertainment and lawn game rentals for every occasion. Making your events unforgettable, one game at a time.</p>
+                </div>
+                <div class="col-lg-2 footer-links">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="games.html">Our Games</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 footer-links">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="delivery-zones.html">Delivery Zones</a></li>
+                        <li><a href="blog.html">Party Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="text-muted">Get party planning tips and exclusive discounts.</p>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control rounded-pill-start border-warning" placeholder="Email address">
+                        <button class="btn btn-festival btn-primary-fest rounded-pill-end" type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5 border-warning opacity-25">
+            <div class="text-center text-muted small">
+                &copy; 2026 Lawn Fun Entertainment. All rights reserved.
+            </div>
+        </div>
+    </footer>
+        <!-- Damage Waiver Modal -->
+    <div class="modal fade" id="waiverModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-5 border-0 shadow-lg" style="background: var(--card-bg); color: var(--text-main);">
+                <div class="modal-header border-0 p-4">
+                    <h4 class="modal-title fw-bold">Rental Agreement & Damage Waiver</h4>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 pt-0">
+                    <p class="text-muted small mb-4">Please read carefully before finalizing your booking.</p>
+                    <div class="waiver-scroll" style="max-height: 400px; overflow-y: auto; padding-right: 15px;">
+                        <h5 class="fw-bold mb-3 text-info">1. Rental Period</h5>
+                        <p>The rental period begins at the time of delivery and ends upon pickup by Lawn Fun staff.</p>
+                        
+                        <h5 class="fw-bold mb-3 text-info">2. Proper Use</h5>
+                        <p>Renter agrees to use the equipment only for its intended purpose and in a safe manner. Equipment should not be left outdoors in inclement weather.</p>
+                        
+                        <h5 class="fw-bold mb-3 text-info">3. Damage & Loss</h5>
+                        <p>Renter is responsible for any damage, loss, or theft of the equipment during the rental period. Minor wear and tear are expected, but structural damage or missing pieces will incur replacement fees.</p>
+                        
+                        <h5 class="fw-bold mb-3 text-info">4. Liability</h5>
+                        <p>Lawn Fun is not responsible for any injuries sustained while using the equipment or participating in games.</p>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4 pt-0">
+                    <button type="button" class="btn btn-festival btn-primary-fest w-100 py-3" data-bs-dismiss="modal">I Understand & Agree</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Setup Guide Modal -->
+    <div class="modal fade" id="setupModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content rounded-5 border-0 shadow-lg" style="background: var(--card-bg); color: var(--text-main);">
+                <div class="modal-header border-0 p-4 pb-0">
+                    <h4 class="modal-title fw-bold">Setup & Play Guide</h4>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 h-100" style="background: var(--secondary-bg);">
+                                <h5 class="fw-bold mb-3 text-warning"><i class="bi bi-info-circle-fill me-2"></i>General Tips</h5>
+                                <ul class="mb-0 opacity-75 small">
+                                    <li class="mb-2">Choose a level, grassy area for stability.</li>
+                                    <li class="mb-2">Clear any large rocks, debris, or pet waste.</li>
+                                    <li class="mb-2">Ensure 5ft of "buffer" space around active zones.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 h-100" style="background: var(--secondary-bg);">
+                                <h5 class="fw-bold mb-3 text-info"><i class="bi bi-shield-fill-check me-2"></i>Safety First</h5>
+                                <ul class="mb-0 opacity-75 small">
+                                    <li class="mb-2">Supervise all games during active play.</li>
+                                    <li class="mb-2">Keep children away from falling Jenga pieces.</li>
+                                    <li class="mb-2">Do not move heavy equipment once set up.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5 class="fw-bold mb-3">Game Specific Rules</h5>
+                    <div class="accordion" id="setupAccordionNew">
+                        <div class="accordion-item rounded-4 mb-2 border-0" style="background: var(--secondary-bg);">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded-4 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#sm-cornhole" style="background: transparent; color: inherit;">
+                                    Cornhole (Pro Style)
+                                </button>
+                            </h2>
+                            <div id="sm-cornhole" class="accordion-collapse collapse" data-bs-parent="#setupAccordionNew">
+                                <div class="accordion-body small" style="color: var(--text-main);">
+                                    Place boards exactly 27 feet apart (front to front). Pitcher's boxes are 4'x3' rectangles on each side. First team to 21 wins!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item rounded-4 mb-2 border-0" style="background: var(--secondary-bg);">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed rounded-4 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#sm-jenga" style="background: transparent; color: inherit;">
+                                    Giant Jenga
+                                </button>
+                            </h2>
+                            <div id="sm-jenga" class="accordion-collapse collapse" data-bs-parent="#setupAccordionNew">
+                                <div class="accordion-body small" style="color: var(--text-main);">
+                                    Stack 3 blocks per layer, alternating directions. Use only one hand to pull. If it falls, the last person to touch it loses!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4 pt-0">
+                    <button type="button" class="btn btn-festival btn-secondary-fest w-100" data-bs-dismiss="modal">Back to Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 </html>

@@ -9,8 +9,13 @@ body[data-theme='dark'] {
 }
 
 body[data-theme='dark'] .navbar-custom {
-    background: rgba(15, 23, 42, 0.8);
+    background: rgba(15, 23, 42, 0.92);
     border-bottom: 1px solid var(--border-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
 }
 
 body[data-theme='dark'] .nav-link {
@@ -26,6 +31,7 @@ body[data-theme='dark'] .nav-link.active {
 body[data-theme='dark'] .hero-content h1 {
     background: linear-gradient(135deg, #fff 30%, var(--turquoise-splash));
     -webkit-background-clip: text;
+    background-clip: text;
 }
 
 body[data-theme='dark'] .social-icon {
@@ -51,4 +57,22 @@ body[data-theme='dark'] .text-dark {
 
 body[data-theme='dark'] .text-muted {
     color: var(--text-muted) !important;
+}
+
+body[data-theme='dark'] .form-control,
+body[data-theme='dark'] .input-group-text {
+    background-color: var(--secondary-bg) !important;
+    color: var(--text-main) !important;
+}
+
+body[data-theme='dark'] .form-control::placeholder {
+    color: var(--text-muted) !important;
+}
+
+body[data-theme='dark'] .navbar-toggler {
+    border-color: rgba(255,255,255,0.2);
+}
+
+body[data-theme='dark'] .navbar-toggler-icon {
+    filter: invert(1) brightness(2);
 }

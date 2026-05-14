@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lawn Fun | Premium Lawn Game Rentals for Every Event</title>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <meta name="description" content="Premium lawn game rentals for weddings, backyard parties, festivals, and corporate events. Rent Cornhole, KanJam, Giant Jenga and more!">
     
     <!-- Bootstrap 5 CDN -->
@@ -18,23 +19,32 @@
     
     <style>
         .hero-section {
-            background: linear-gradient(rgba(255, 253, 245, 0.85), rgba(255, 253, 245, 0.85)), url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=1920');
+            background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)), url('assets/images/hero-1-bg.png');
             background-size: cover;
             background-position: center;
             min-height: 100vh;
             display: flex;
             align-items: center;
+            color: #ffffff;
         }
         
-        body[data-theme='dark'] .hero-section {
-            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=1920');
+        .hero-content h1 {
+            background: linear-gradient(135deg, #fff 30%, var(--turquoise-splash));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-content p {
+            color: rgba(255, 255, 255, 0.9) !important;
         }
     </style>
 </head>
 <body data-theme="light">
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <nav class="navbar navbar-expand-xl navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="index.html">
                 <i class="bi bi-balloon-heart-fill"></i>
@@ -51,11 +61,17 @@
                     <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
                     <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
                     <li class="nav-item"><a class="nav-link" href="delivery-zones.html">Zones</a></li>
-                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                                    <li class="nav-item d-lg-none mt-2">
+                        <div class="d-flex gap-2 px-2 pb-2">
+                            <button class="btn btn-festival btn-primary-fest flex-fill" onclick="location.href='login.html'">Login</button>
+                            <button class="btn btn-festival btn-secondary-fest flex-fill" onclick="location.href='booking.html'">Book Now</button>
+                        </div>
+                    </li>
                 </ul>
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
+                    <button class="btn btn-festival btn-secondary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                     <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
                     <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
                 </div>
@@ -72,9 +88,9 @@
                     <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill">#1 Event Entertainment</span>
                     <h1>Bring Big Fun To Every Outdoor Event</h1>
                     <p class="mx-auto">Premium lawn game rentals for weddings, backyard parties, festivals, corporate events, and unforgettable outdoor celebrations.</p>
-                    <div class="d-flex flex-wrap gap-3 justify-content-center">
-                        <a href="games.html" class="btn btn-festival btn-primary-fest">Explore Games</a>
-                        <a href="booking.html" class="btn btn-festival btn-secondary-fest">Book Your Event</a>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
+                        <a href="games.html" class="btn btn-festival btn-primary-fest w-100 w-sm-auto">Explore Games</a>
+                        <a href="booking.html" class="btn btn-festival btn-secondary-fest w-100 w-sm-auto">Book Your Event</a>
                     </div>
                 </div>
             </div>
@@ -90,33 +106,33 @@
             </div>
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6">
-                    <div class="game-card">
+                    <div class="game-card text-center text-lg-start">
                         <div class="img-wrapper">
-                            <img src="assets/images/cornhole.png" alt="Cornhole">
+                            <img src="https://images.unsplash.com/photo-1656110075043-551c018ae4da?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cornhole">
                         </div>
                         <h3>Pro Cornhole</h3>
                         <p>The classic backyard favorite. Premium wood boards and all-weather bags.</p>
-                        <a href="game-details.html" class="btn btn-outline-fest w-100 mt-2">View Details</a>
+                        <a href="booking.html" class="btn btn-outline-fest w-100 mt-2">Rent Now</a>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
-                    <div class="game-card">
+                    <div class="game-card text-center text-lg-start">
                         <div class="img-wrapper">
-                            <img src="assets/images/jenga.png" alt="Giant Jenga">
+                            <img src="https://images.unsplash.com/photo-1524932114343-c195623b9c8a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z2lhbnQlMjBqZW5nYSUyMGluJTIwbGF3biUyMGdhbWVzfGVufDB8fDB8fHww" alt="Giant Jenga">
                         </div>
                         <h3>Giant Jenga</h3>
                         <p>Towering fun that reaches up to 5 feet! Perfect for social gatherings.</p>
-                        <a href="game-details.html" class="btn btn-outline-fest w-100 mt-2">View Details</a>
+                        <a href="booking.html" class="btn btn-outline-fest w-100 mt-2">Rent Now</a>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 mx-auto">
-                    <div class="game-card">
+                    <div class="game-card text-center text-lg-start">
                         <div class="img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&q=80&w=600" alt="KanJam">
+                            <img src="https://media.istockphoto.com/id/152021842/photo/chidrens-playground-spielwiese.webp?a=1&b=1&s=612x612&w=0&k=20&c=E0jcKxO4mmC35Do4kmr6eYnV0mmseb5Im4Lhaq2vyXQ=" alt="KanJam">
                         </div>
                         <h3>KanJam</h3>
                         <p>The ultimate frisbee game for high-energy teams and sports fans.</p>
-                        <a href="game-details.html" class="btn btn-outline-fest w-100 mt-2">View Details</a>
+                        <a href="booking.html" class="btn btn-outline-fest w-100 mt-2">Rent Now</a>
                     </div>
                 </div>
             </div>
@@ -128,20 +144,22 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4 mb-lg-0">
-                    <img src="https://images.unsplash.com/photo-1712764995301-995e730b6147?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8V2VkZGluZyUyMCUyNiUyMEV2ZW50JTIwbGF3biUyMGdhbXN8ZW58MHx8MHx8fDA%3D" class="img-fluid rounded-5 shadow-lg" alt="Wedding Setup">
+                    <img src="https://images.unsplash.com/photo-1712764995301-995e730b6147?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8V2VkZGluZyUyMCUyNiUyMEV2ZW50JTIwbGF3biUyMGdhbXN8ZW58MHx8MHx8fDA%3D" class="img-fluid rounded-5 shadow-lg" alt="Wedding Setup" style="max-height: 380px; width: 100%; object-fit: cover; object-position: center;">
                 </div>
-                <div class="col-lg-6 ps-lg-5">
-                    <div class="section-title text-start mb-4">
+                <div class="col-lg-6 ps-lg-5 text-center text-lg-start">
+                    <div class="section-title text-center text-lg-start mb-4">
                         <span>Tailored for You</span>
                         <h2>Wedding & Event Packages</h2>
                     </div>
                     <p class="mb-4">From intimate backyard gatherings to grand wedding receptions, we provide curated packages that keep your guests entertained all day and night.</p>
-                    <ul class="list-unstyled mb-5">
+                    <ul class="list-unstyled mb-5 d-inline-block text-start">
                         <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3"></i> Premium hand-crafted wooden games</li>
                         <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3"></i> Full-day & weekend rental options</li>
                         <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3"></i> Custom event branding available</li>
                     </ul>
-                    <a href="pricing.html" class="btn btn-festival btn-primary-fest">View Packages</a>
+                    <div class="mt-2">
+                        <a href="pricing.html" class="btn btn-festival btn-primary-fest">View Packages</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -168,38 +186,38 @@
     </section>
 
     <!-- Section 4: Setup & Play Guide -->
-    <section class="section-padding bg-dark text-white" style="border-radius: 0 0 5rem 5rem;">
+    <section class="section-padding" style="border-radius: 0 0 5rem 5rem;">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-6">
-                    <div class="section-title text-start mb-4">
-                        <span class="text-warning">How it Works</span>
-                        <h2 class="text-white">Stress-Free Entertainment</h2>
+                <div class="col-lg-6 text-center text-lg-start">
+                    <div class="section-title text-center text-lg-start mb-4">
+                        <span class="text-info">How it Works</span>
+                        <h2 class="text-main">Stress-Free Entertainment</h2>
                     </div>
-                    <div class="d-flex gap-4 mb-4">
-                        <div class="h1 text-warning">01</div>
+                    <div class="d-flex flex-column flex-lg-row align-items-center align-items-lg-start gap-4 mb-4">
+                        <div class="h1 text-warning mb-0">01</div>
                         <div>
-                            <h4>Book Online</h4>
-                            <p class="text-muted">Pick your games and date in under 2 minutes.</p>
+                            <h4 class="text-main">Book Online</h4>
+                            <p class="text-muted mb-0">Pick your games and date in under 2 minutes.</p>
                         </div>
                     </div>
-                    <div class="d-flex gap-4 mb-4">
-                        <div class="h1 text-orange">02</div>
+                    <div class="d-flex flex-column flex-lg-row align-items-center align-items-lg-start gap-4 mb-4">
+                        <div class="h1 text-orange mb-0">02</div>
                         <div>
-                            <h4>We Deliver & Set Up</h4>
-                            <p class="text-muted">Our team handles the heavy lifting and arrangement.</p>
+                            <h4 class="text-main">We Deliver & Set Up</h4>
+                            <p class="text-muted mb-0">Our team handles the heavy lifting and arrangement.</p>
                         </div>
                     </div>
-                    <div class="d-flex gap-4">
-                        <div class="h1 text-info">03</div>
+                    <div class="d-flex flex-column flex-lg-row align-items-center align-items-lg-start gap-4">
+                        <div class="h1 text-info mb-0">03</div>
                         <div>
-                            <h4>Time to Play!</h4>
-                            <p class="text-muted">Enjoy your event while we take care of the rest.</p>
+                            <h4 class="text-main">Time to Play!</h4>
+                            <p class="text-muted mb-0">Enjoy your event while we take care of the rest.</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 mt-5 mt-lg-0 text-center">
-                    <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=600" class="img-fluid rounded-pill shadow-lg border border-5 border-warning" alt="Play Guide">
+                    <img src="assets/images/how-it-works.png" class="img-fluid rounded-pill shadow-lg border border-5 border-info" alt="Play Guide">
                 </div>
             </div>
         </div>
@@ -273,9 +291,7 @@
                 <div class="col-lg-2 footer-links">
                     <h5>Resources</h5>
                     <ul>
-                        <li><a href="setup-guide.html">Setup Guide</a></li>
                         <li><a href="delivery-zones.html">Delivery Zones</a></li>
-                        <li><a href="blog.html">Party Blog</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
                     </ul>
                 </div>
