@@ -1,0 +1,30 @@
+body[dir='rtl'] {
+    text-align: right;
+}
+
+body[dir='rtl'] .ms-auto {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+body[dir='rtl'] .me-auto {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+
+body[dir='rtl'] .text-start {
+    text-align: right !important;
+}
+
+body[dir='rtl'] .text-end {
+    text-align: left !important;
+}
+
+body[dir='rtl'] .navbar-brand {
+    flex-direction: row-reverse;
+}
+
+body[dir='rtl'] .footer-links ul li a:hover {
+    padding-left: 0;
+    padding-right: 5px;
+}

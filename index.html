@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawn Fun | Premium Lawn Game Rentals for Every Event</title>
+    <meta name="description" content="Premium lawn game rentals for weddings, backyard parties, festivals, and corporate events. Rent Cornhole, KanJam, Giant Jenga and more!">
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(255, 253, 245, 0.85), rgba(255, 253, 245, 0.85)), url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        body[data-theme='dark'] .hero-section {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=1920');
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-balloon-heart-fill"></i>
+                <span>Lawn Fun</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="delivery-zones.html">Zones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
+                    <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <canvas id="confetti-canvas"></canvas>
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-8 hero-content text-center" style="z-index: 1;">
+                    <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill">#1 Event Entertainment</span>
+                    <h1>Bring Big Fun To Every Outdoor Event</h1>
+                    <p class="mx-auto">Premium lawn game rentals for weddings, backyard parties, festivals, corporate events, and unforgettable outdoor celebrations.</p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+                        <a href="games.html" class="btn btn-festival btn-primary-fest">Explore Games</a>
+                        <a href="booking.html" class="btn btn-festival btn-secondary-fest">Book Your Event</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Featured Lawn Games -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <span>The Collection</span>
+                <h2>Popular Lawn Games</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="game-card">
+                        <div class="img-wrapper">
+                            <img src="assets/images/cornhole.png" alt="Cornhole">
+                        </div>
+                        <h3>Pro Cornhole</h3>
+                        <p>The classic backyard favorite. Premium wood boards and all-weather bags.</p>
+                        <a href="game-details.html" class="btn btn-outline-fest w-100 mt-2">View Details</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="game-card">
+                        <div class="img-wrapper">
+                            <img src="assets/images/jenga.png" alt="Giant Jenga">
+                        </div>
+                        <h3>Giant Jenga</h3>
+                        <p>Towering fun that reaches up to 5 feet! Perfect for social gatherings.</p>
+                        <a href="game-details.html" class="btn btn-outline-fest w-100 mt-2">View Details</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mx-auto">
+                    <div class="game-card">
+                        <div class="img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&q=80&w=600" alt="KanJam">
+                        </div>
+                        <h3>KanJam</h3>
+                        <p>The ultimate frisbee game for high-energy teams and sports fans.</p>
+                        <a href="game-details.html" class="btn btn-outline-fest w-100 mt-2">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Wedding & Event Packages -->
+    <section class="section-padding" style="background: var(--secondary-bg); border-radius: 5rem 5rem 0 0;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1712764995301-995e730b6147?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8V2VkZGluZyUyMCUyNiUyMEV2ZW50JTIwbGF3biUyMGdhbXN8ZW58MHx8MHx8fDA%3D" class="img-fluid rounded-5 shadow-lg" alt="Wedding Setup">
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <div class="section-title text-start mb-4">
+                        <span>Tailored for You</span>
+                        <h2>Wedding & Event Packages</h2>
+                    </div>
+                    <p class="mb-4">From intimate backyard gatherings to grand wedding receptions, we provide curated packages that keep your guests entertained all day and night.</p>
+                    <ul class="list-unstyled mb-5">
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3"></i> Premium hand-crafted wooden games</li>
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3"></i> Full-day & weekend rental options</li>
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-check-circle-fill text-success me-3"></i> Custom event branding available</li>
+                    </ul>
+                    <a href="pricing.html" class="btn btn-festival btn-primary-fest">View Packages</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Delivery Zone Experience -->
+    <section class="section-padding">
+        <div class="container text-center">
+            <div class="section-title">
+                <span>Where We Play</span>
+                <h2>We Bring Fun To Your Doorstep</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="p-5 rounded-5 shadow-sm" style="background: var(--secondary-bg);">
+                        <i class="bi bi-truck display-1 text-orange mb-4"></i>
+                        <h3>Free Delivery in Core Zones</h3>
+                        <p>We serve the entire metro area with prompt delivery, setup, and teardown services. Check our interactive map to see if you qualify for free delivery!</p>
+                        <a href="delivery-zones.html" class="btn btn-festival btn-outline-fest mt-3">Check Your Zone</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Setup & Play Guide -->
+    <section class="section-padding bg-dark text-white" style="border-radius: 0 0 5rem 5rem;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-start mb-4">
+                        <span class="text-warning">How it Works</span>
+                        <h2 class="text-white">Stress-Free Entertainment</h2>
+                    </div>
+                    <div class="d-flex gap-4 mb-4">
+                        <div class="h1 text-warning">01</div>
+                        <div>
+                            <h4>Book Online</h4>
+                            <p class="text-muted">Pick your games and date in under 2 minutes.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-4 mb-4">
+                        <div class="h1 text-orange">02</div>
+                        <div>
+                            <h4>We Deliver & Set Up</h4>
+                            <p class="text-muted">Our team handles the heavy lifting and arrangement.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-4">
+                        <div class="h1 text-info">03</div>
+                        <div>
+                            <h4>Time to Play!</h4>
+                            <p class="text-muted">Enjoy your event while we take care of the rest.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+                    <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=600" class="img-fluid rounded-pill shadow-lg border border-5 border-warning" alt="Play Guide">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Customer Party Highlights -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <span>Testimonials</span>
+                <h2>Real Fun, Real Stories</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 shadow-sm border border-warning" style="background: var(--card-bg);">
+                        <div class="mb-3 text-warning">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">"The giant games were the highlight of our wedding! Everyone from kids to grandparents loved them."</p>
+                        <h6 class="fw-bold">- Sarah J.</h6>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 shadow-sm border border-info" style="background: var(--card-bg);">
+                        <div class="mb-3 text-info">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">"Seamless delivery and the games were in pristine condition. Highly recommend for corporate events!"</p>
+                        <h6 class="fw-bold">- Mike D.</h6>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 shadow-sm border border-danger" style="background: var(--card-bg);">
+                        <div class="mb-3 text-danger">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="fst-italic">"Best birthday party ever. The Cornhole boards were professional grade and the bags were perfect."</p>
+                        <h6 class="fw-bold">- Jessica R.</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a class="footer-logo" href="#">
+                        <i class="bi bi-balloon-heart-fill text-warning"></i>
+                        <span class="text-dark">Lawn Fun</span>
+                    </a>
+                    <p class="text-muted">Premium outdoor entertainment and lawn game rentals for every occasion. Making your events unforgettable, one game at a time.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 footer-links">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="games.html">Our Games</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 footer-links">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="setup-guide.html">Setup Guide</a></li>
+                        <li><a href="delivery-zones.html">Delivery Zones</a></li>
+                        <li><a href="blog.html">Party Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="text-muted">Get party planning tips and exclusive discounts.</p>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control rounded-pill-start border-warning" placeholder="Email address">
+                        <button class="btn btn-festival btn-primary-fest rounded-pill-end" type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5 border-warning opacity-25">
+            <div class="text-center text-muted small">
+                &copy; 2026 Lawn Fun Entertainment. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

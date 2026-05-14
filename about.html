@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Lawn Fun Entertainment</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+<body data-theme="light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-balloon-heart-fill"></i>
+                <span>Lawn Fun</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="delivery-zones.html">Zones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
+                    <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="section-padding text-center" style="background: var(--secondary-bg); padding-top: 150px; border-radius: 0 0 5rem 5rem;">
+        <div class="container">
+            <span class="badge bg-white text-dark mb-3 px-3 py-2 rounded-pill shadow-sm">Our Story</span>
+            <h1 class="display-3 fw-bold">Built for Fun, Born Outdoors</h1>
+            <p class="lead text-muted mx-auto" style="max-width: 700px;">We believe every outdoor event deserves to be more than just a gathering. It should be an experience.</p>
+        </div>
+    </header>
+
+    <!-- Brand Story Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded-5 shadow-lg" alt="Brand Story">
+                        <div class="position-absolute bottom-0 end-0 bg-warning p-4 rounded-5 translate-middle-x d-none d-md-block shadow-lg">
+                            <h2 class="mb-0 fw-bold">10+</h2>
+                            <p class="mb-0 small">Years of Fun</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <div class="section-title text-start mb-4">
+                        <span>How we started</span>
+                        <h2>More Than Just Games</h2>
+                    </div>
+                    <p>It started with a single set of Cornhole boards in a backyard. We saw how one simple game could turn a group of strangers into a team of friends. That spark of connection is what drives us today.</p>
+                    <p>We've grown from a few sets to the largest premium lawn game collection in the region, serving weddings, corporate retreats, and massive festivals. Our mission remains the same: to bring people together through the power of play.</p>
+                    <div class="row g-4 mt-2">
+                        <div class="col-6">
+                            <h4 class="text-orange">Premium Quality</h4>
+                            <p class="small text-muted">Hand-crafted wooden games, never plastic.</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-info">Social First</h4>
+                            <p class="small text-muted">Designed to spark interaction and joy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Showcase -->
+    <section class="section-padding bg-dark text-white" style="border-radius: 5rem;">
+        <div class="container">
+            <div class="section-title">
+                <span class="text-warning">Our Values</span>
+                <h2 class="text-white">Why We Do What We Do</h2>
+            </div>
+            <div class="row g-5 text-center">
+                <div class="col-md-4">
+                    <div class="p-4">
+                        <div class="mb-4 d-inline-block p-4 rounded-circle bg-warning text-dark">
+                            <i class="bi bi-heart-fill h1 mb-0"></i>
+                        </div>
+                        <h3>Passion for Play</h3>
+                        <p class="text-muted">We love what we do, and it shows in every game we deliver and every event we set up.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4">
+                        <div class="mb-4 d-inline-block p-4 rounded-circle bg-info text-dark">
+                            <i class="bi bi-shield-check h1 mb-0"></i>
+                        </div>
+                        <h3>Excellence Always</h3>
+                        <p class="text-muted">From the finish on our boards to the punctuality of our team, we settle for nothing less than premium.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4">
+                        <div class="mb-4 d-inline-block p-4 rounded-circle bg-danger text-dark">
+                            <i class="bi bi-stars h1 mb-0"></i>
+                        </div>
+                        <h3>Memories Matter</h3>
+                        <p class="text-muted">We don't just rent games; we help create memories that last a lifetime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <span>The Crew</span>
+                <h2>Meet the Fun Makers</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="game-card text-center">
+                        <div class="rounded-circle mx-auto mb-3 bg-secondary" style="width: 150px; height: 150px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200" class="w-100 h-100 object-fit-cover" alt="Team 1">
+                        </div>
+                        <h5>Alex Rivers</h5>
+                        <p class="text-orange small">Founder & Visionary</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="game-card text-center">
+                        <div class="rounded-circle mx-auto mb-3 bg-secondary" style="width: 150px; height: 150px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200" class="w-100 h-100 object-fit-cover" alt="Team 2">
+                        </div>
+                        <h5>Jamie Sun</h5>
+                        <p class="text-info small">Event Specialist</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="game-card text-center">
+                        <div class="rounded-circle mx-auto mb-3 bg-secondary" style="width: 150px; height: 150px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200" class="w-100 h-100 object-fit-cover" alt="Team 3">
+                        </div>
+                        <h5>Leo Moss</h5>
+                        <p class="text-success small">Logistics Lead</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="game-card text-center">
+                        <div class="rounded-circle mx-auto mb-3 bg-secondary" style="width: 150px; height: 150px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200" class="w-100 h-100 object-fit-cover" alt="Team 4">
+                        </div>
+                        <h5>Maya Gold</h5>
+                        <p class="text-danger small">Experience Designer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding text-center bg-warning">
+        <div class="container">
+            <h2 class="display-4 fw-bold mb-4">Ready to Start Your Story?</h2>
+            <p class="lead mb-5">Let's make your next event the one everyone talks about.</p>
+            <a href="booking.html" class="btn btn-festival btn-dark px-5">Book Your Event</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a class="footer-logo" href="#">
+                        <i class="bi bi-balloon-heart-fill text-warning"></i>
+                        <span class="text-dark">Lawn Fun</span>
+                    </a>
+                    <p class="text-muted">Premium outdoor entertainment and lawn game rentals for every occasion. Making your events unforgettable, one game at a time.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 footer-links">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="games.html">Our Games</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 footer-links">
+                    <h5>Resources</h5>
+                    <ul>
+                        <li><a href="setup-guide.html">Setup Guide</a></li>
+                        <li><a href="delivery-zones.html">Delivery Zones</a></li>
+                        <li><a href="blog.html">Party Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="text-muted">Get party planning tips and exclusive discounts.</p>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control rounded-pill-start border-warning" placeholder="Email address">
+                        <button class="btn btn-festival btn-primary-fest rounded-pill-end" type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-5 border-warning opacity-25">
+            <div class="text-center text-muted small">
+                &copy; 2026 Lawn Fun Entertainment. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

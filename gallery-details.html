@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Showcase | Gallery Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-theme="light">
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-balloon-heart-fill"></i>
+                <span>Lawn Fun</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="delivery-zones.html">Zones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
+                    <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section class="section-padding" style="padding-top: 150px;">
+        <div class="container">
+            <a href="gallery.html" class="btn btn-outline-fest mb-4"><i class="bi bi-arrow-left me-2"></i> Back to Gallery</a>
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200" class="img-fluid rounded-5 shadow-lg mb-4" alt="Main Event">
+                    <div class="row g-3">
+                        <div class="col-6"><img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&q=80&w=600" class="img-fluid rounded-4 shadow-sm" alt="Event Sub 1"></div>
+                        <div class="col-6"><img src="https://images.unsplash.com/photo-1517457373958-b7bdd058a54d?auto=format&fit=crop&q=80&w=600" class="img-fluid rounded-4 shadow-sm" alt="Event Sub 2"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="game-card p-4">
+                        <span class="badge bg-warning text-dark mb-2">WEDDING</span>
+                        <h2 class="fw-bold">The Rivers Estate Wedding</h2>
+                        <p class="text-muted"><i class="bi bi-calendar-event me-2"></i> June 12, 2026</p>
+                        <hr>
+                        <h5>The Setup:</h5>
+                        <ul class="small text-muted">
+                            <li>4x Pro Cornhole Sets</li>
+                            <li>2x Giant Jenga</li>
+                            <li>1x Connect 4</li>
+                            <li>Full Delivery & Teardown</li>
+                        </ul>
+                        <hr>
+                        <h5>Client Review:</h5>
+                        <p class="fst-italic small">"The games were a hit during cocktail hour! Everyone loved the wooden finish and the setup was perfect."</p>
+                        <a href="booking.html" class="btn btn-festival btn-primary-fest w-100 mt-3">Book This Setup</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
