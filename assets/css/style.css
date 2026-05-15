@@ -162,6 +162,13 @@ section.section-padding:first-of-type {
     box-shadow: 0 10px 40px rgba(0,0,0,0.03);
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.game-card .btn-festival,
+.game-card .btn-outline-fest {
+    margin-top: auto;
 }
 
 .game-card:hover {

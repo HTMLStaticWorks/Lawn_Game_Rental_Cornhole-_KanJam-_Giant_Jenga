@@ -34,6 +34,44 @@
         body[data-theme='dark'] .modal-content .text-muted {
             color: rgba(255,255,255,0.6) !important;
         }
+
+        .btn-setup-guide {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 28px;
+            background: rgba(250, 204, 21, 0.05);
+            border: 2px solid var(--sunflower-yellow);
+            color: var(--text-main);
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 1.5rem;
+            text-decoration: none;
+        }
+
+        .btn-setup-guide:hover {
+            background: var(--sunflower-yellow);
+            color: #0f172a !important;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(250, 204, 21, 0.25);
+        }
+
+        .btn-setup-guide i {
+            font-size: 1.1rem;
+            transition: transform 0.4s ease;
+        }
+
+        .btn-setup-guide:hover i {
+            transform: translateX(8px);
+        }
+
+        body[data-theme='dark'] .accordion-item {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+        }
     </style>
 </head>
 <body data-theme="light">
@@ -176,7 +214,10 @@
                             <div>
                                 <h4 class="mb-3">Prep for the Fun</h4>
                                 <p class="text-muted">Before the big day, make sure your lawn is ready! We've prepared a comprehensive guide to help you choose the best spot and ensure safety.</p>
-                                <a href="#" data-bs-toggle="modal" data-bs-target="#setupModal" class="btn btn-link text-warning p-0 fw-bold mt-2">Open Setup Guide <i class="bi bi-arrow-right"></i></a>
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#setupModal" class="btn-setup-guide">
+                                    <span>Open Setup Guide</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -195,6 +236,12 @@
                         <span class="text-dark">Lawn Fun</span>
                     </a>
                     <p class="text-muted">Premium outdoor entertainment and lawn game rentals for every occasion. Making your events unforgettable, one game at a time.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-pinterest"></i></a>
+                    </div>
                 </div>
                 <div class="col-lg-2 footer-links">
                     <h5>Quick Links</h5>
@@ -229,6 +276,7 @@
             </div>
         </div>
     </footer>
+
         <!-- Damage Waiver Modal -->
     <div class="modal fade" id="waiverModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
