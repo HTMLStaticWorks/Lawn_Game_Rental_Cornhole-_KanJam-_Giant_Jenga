@@ -259,10 +259,17 @@ footer {
 }
 
 .footer-logo {
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 800;
     margin-bottom: 1.5rem;
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-logo i {
+    color: var(--sunflower-yellow);
+    font-size: 1.8rem;
 }
 
 .footer-links h5 {
