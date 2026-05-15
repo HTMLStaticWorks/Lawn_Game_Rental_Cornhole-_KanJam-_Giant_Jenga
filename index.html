@@ -39,6 +39,18 @@
         .hero-content p {
             color: rgba(255, 255, 255, 0.9) !important;
         }
+
+        /* Truck Animation */
+        @keyframes truckMove {
+            0% { transform: translateX(-15px); }
+            50% { transform: translateX(15px) translateY(-5px); }
+            100% { transform: translateX(-15px); }
+        }
+
+        .animated-truck {
+            display: inline-block;
+            animation: truckMove 4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body data-theme="light">
@@ -175,7 +187,7 @@
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                     <div class="p-5 rounded-5 shadow-sm" style="background: var(--secondary-bg);">
-                        <i class="bi bi-truck display-1 text-orange mb-4"></i>
+                        <i class="bi bi-truck display-1 text-orange mb-4 animated-truck"></i>
                         <h3>Free Delivery in Core Zones</h3>
                         <p>We serve the entire metro area with prompt delivery, setup, and teardown services. Check our interactive map to see if you qualify for free delivery!</p>
                         <a href="delivery-zones.html" class="btn btn-festival btn-outline-fest mt-3">Check Your Zone</a>
@@ -293,6 +305,8 @@
                     <ul>
                         <li><a href="delivery-zones.html">Delivery Zones</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4">

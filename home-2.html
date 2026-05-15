@@ -163,6 +163,81 @@
             from { opacity: 0; transform: translateY(40px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* Alternating Feature Section */
+        .feature-block {
+            padding: 80px 10%; /* 10% alignment */
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            min-height: 500px;
+        }
+
+        .feature-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .feature-image-side {
+            flex: 1;
+            height: 450px;
+            border-radius: 3rem;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .feature-image-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .feature-block:hover .feature-image-side img {
+            transform: scale(1.05);
+        }
+
+        .feature-text-side {
+            flex: 1;
+        }
+
+        .feature-tag {
+            color: var(--sky-orange);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .feature-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 991px) {
+            .feature-block, .feature-block:nth-child(even) {
+                flex-direction: column;
+                padding: 60px 5%;
+                gap: 30px;
+                text-align: center;
+            }
+            .feature-image-side {
+                width: 100%;
+                height: 350px;
+            }
+            .feature-title {
+                font-size: 2.2rem;
+            }
+        }
     </style>
 </head>
 <body data-theme="light">
@@ -265,34 +340,49 @@
         </div>
     </section>
 
-    <!-- Section 3: Corporate Team Games -->
     <section class="section-padding">
-        <div class="container">
+        <div class="container-fluid px-0">
             <div class="section-title">
                 <span>Business & Pleasure</span>
                 <h2>Corporate Team Bonding</h2>
             </div>
-            <div class="row g-5">
-                <div class="col-md-4 text-center">
-                    <div class="p-4 rounded-5 border border-2 border-info h-100">
-                        <i class="bi bi-people-fill display-3 text-info mb-3"></i>
-                        <h4>Foster Connection</h4>
-                        <p>Games are the perfect icebreaker for teams of any size.</p>
-                    </div>
+            
+            <!-- Feature 1: Connection -->
+            <div class="feature-block">
+                <div class="feature-image-side">
+                    <img src="assets/images/corporate-connection.png" alt="Foster Connection">
                 </div>
-                <div class="col-md-4 text-center">
-                    <div class="p-4 rounded-5 border border-2 border-warning h-100">
-                        <i class="bi bi-trophy-fill display-3 text-warning mb-3"></i>
-                        <h4>Friendly Rivalry</h4>
-                        <p>Organize tournaments that spark energy and excitement.</p>
-                    </div>
+                <div class="feature-text-side">
+                    <span class="feature-tag">Networking</span>
+                    <h3 class="feature-title">Foster Genuine Connection</h3>
+                    <p class="feature-desc">Break down workplace silos and build authentic relationships through the universal language of play. Our giant games act as the perfect icebreaker for teams of all sizes.</p>
+                    <a href="booking.html" class="btn btn-festival btn-primary-fest">Plan Team Outing</a>
                 </div>
-                <div class="col-md-4 text-center">
-                    <div class="p-4 rounded-5 border border-2 border-danger h-100">
-                        <i class="bi bi-emoji-laughing-fill display-3 text-danger mb-3"></i>
-                        <h4>Stress Relief</h4>
-                        <p>Step away from the screen and into the fresh air.</p>
-                    </div>
+            </div>
+
+            <!-- Feature 2: Rivalry -->
+            <div class="feature-block">
+                <div class="feature-image-side">
+                    <img src="assets/images/corporate-rivalry.png" alt="Friendly Rivalry">
+                </div>
+                <div class="feature-text-side">
+                    <span class="feature-tag">Team Spirit</span>
+                    <h3 class="feature-title">Fuel Friendly Rivalry</h3>
+                    <p class="feature-desc">Ignite the competitive drive with professionally managed lawn game tournaments. We provide the equipment, the structure, and the fun—you bring the spirit.</p>
+                    <a href="games.html" class="btn btn-festival btn-outline-fest">See Tournament Games</a>
+                </div>
+            </div>
+
+            <!-- Feature 3: Relief -->
+            <div class="feature-block">
+                <div class="feature-image-side">
+                    <img src="assets/images/corporate-relief.png" alt="Stress Relief">
+                </div>
+                <div class="feature-text-side">
+                    <span class="feature-tag">Wellness</span>
+                    <h3 class="feature-title">Ultimate Stress Relief</h3>
+                    <p class="feature-desc">Give your team a well-deserved mental reset. Trading screens for sunshine and strategy for social play is the best way to recharge and refresh.</p>
+                    <a href="pricing.html" class="btn btn-festival btn-secondary-fest">View Corporate Packages</a>
                 </div>
             </div>
         </div>
@@ -431,6 +521,8 @@
                     <ul>
                         <li><a href="delivery-zones.html">Delivery Zones</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4">

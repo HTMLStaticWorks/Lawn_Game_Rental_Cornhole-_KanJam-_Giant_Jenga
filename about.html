@@ -15,6 +15,48 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/dark-mode.css">
     <link rel="stylesheet" href="assets/css/rtl.css">
+    
+    <style>
+        .crew-avatar-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+        }
+
+        .crew-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--sunflower-yellow);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            background: #eee;
+            transition: var(--transition);
+        }
+
+        .crew-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%; /* Moves head down into center */
+            transition: transform 0.5s ease;
+        }
+
+        .game-card:hover .crew-avatar {
+            transform: scale(1.05) translateY(-5px);
+            border-color: var(--sky-orange);
+            box-shadow: 0 15px 30px rgba(251, 146, 60, 0.2);
+        }
+
+        .game-card:hover .crew-avatar img {
+            transform: scale(1.1);
+        }
+
+        .avatar-info { border-color: var(--turquoise-splash); }
+        .avatar-success { border-color: var(--fresh-grass); }
+        .avatar-danger { border-color: var(--playful-red); }
+    </style>
 </head>
 <body data-theme="light">
 
@@ -144,41 +186,49 @@
                 <span>The Crew</span>
                 <h2>Meet the Fun Makers</h2>
             </div>
-            <div class="row g-4">
+            <div class="row g-4 justify-content-center">
                 <div class="col-lg-3 col-md-6">
-                    <div class="game-card text-center">
-                        <div class="rounded-circle mx-auto mb-3 bg-secondary" style="width: 150px; height: 150px; overflow: hidden;">
-                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200" class="w-100 h-100 object-fit-cover" alt="Team 1">
+                    <div class="game-card text-center p-4">
+                        <div class="crew-avatar-wrapper mb-4">
+                            <div class="crew-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400" alt="Alex Rivers">
+                            </div>
                         </div>
-                        <h5>Alex Rivers</h5>
-                        <p class="text-orange small">Founder & Visionary</p>
+                        <h5 class="fw-bold mb-1">Alex Rivers</h5>
+                        <p class="text-orange small fw-bold">Founder & Visionary</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="game-card text-center">
-                        <div class="rounded-circle mx-auto mb-3 bg-secondary" style="width: 150px; height: 150px; overflow: hidden;">
-                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200" class="w-100 h-100 object-fit-cover" alt="Team 2">
+                    <div class="game-card text-center p-4">
+                        <div class="crew-avatar-wrapper mb-4">
+                            <div class="crew-avatar avatar-info">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400" alt="Jamie Sun">
+                            </div>
                         </div>
-                        <h5>Jamie Sun</h5>
-                        <p class="text-info small">Event Specialist</p>
+                        <h5 class="fw-bold mb-1">Jamie Sun</h5>
+                        <p class="text-info small fw-bold">Event Specialist</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="game-card text-center">
-                        <div class="rounded-circle mx-auto mb-3 bg-secondary" style="width: 150px; height: 150px; overflow: hidden;">
-                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200" class="w-100 h-100 object-fit-cover" alt="Team 3">
+                    <div class="game-card text-center p-4">
+                        <div class="crew-avatar-wrapper mb-4">
+                            <div class="crew-avatar avatar-success">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400" alt="Leo Moss">
+                            </div>
                         </div>
-                        <h5>Leo Moss</h5>
-                        <p class="text-success small">Logistics Lead</p>
+                        <h5 class="fw-bold mb-1">Leo Moss</h5>
+                        <p class="text-success small fw-bold">Logistics Lead</p>
                     </div>
                 </div>
                 <div class="col-lg-3 col-md-6">
-                    <div class="game-card text-center">
-                        <div class="rounded-circle mx-auto mb-3 bg-secondary" style="width: 150px; height: 150px; overflow: hidden;">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200" class="w-100 h-100 object-fit-cover" alt="Team 4">
+                    <div class="game-card text-center p-4">
+                        <div class="crew-avatar-wrapper mb-4">
+                            <div class="crew-avatar avatar-danger">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400" alt="Maya Gold">
+                            </div>
                         </div>
-                        <h5>Maya Gold</h5>
-                        <p class="text-danger small">Experience Designer</p>
+                        <h5 class="fw-bold mb-1">Maya Gold</h5>
+                        <p class="text-danger small fw-bold">Experience Designer</p>
                     </div>
                 </div>
             </div>
@@ -225,6 +275,8 @@
                     <ul>
                         <li><a href="delivery-zones.html">Delivery Zones</a></li>
                         <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4">
