@@ -26,11 +26,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- RTL Management ---
     const rtlToggle = document.getElementById('rtl-toggle');
+    const savedDir = localStorage.getItem('dir') || 'ltr';
+    body.setAttribute('dir', savedDir);
+    
     if (rtlToggle) {
+        rtlToggle.innerText = savedDir === 'rtl' ? 'LTR' : 'RTL';
         rtlToggle.addEventListener('click', () => {
             const currentDir = body.getAttribute('dir');
             const newDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
             body.setAttribute('dir', newDir);
+            localStorage.setItem('dir', newDir);
             rtlToggle.innerText = newDir === 'rtl' ? 'LTR' : 'RTL';
         });
     }

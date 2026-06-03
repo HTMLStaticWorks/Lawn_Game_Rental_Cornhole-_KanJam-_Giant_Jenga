@@ -12,11 +12,21 @@ body[dir='rtl'] .me-auto {
     margin-right: 0 !important;
 }
 
-body[dir='rtl'] .text-start {
+body[dir='rtl'] .text-start,
+body[dir='rtl'] .text-sm-start,
+body[dir='rtl'] .text-md-start,
+body[dir='rtl'] .text-lg-start,
+body[dir='rtl'] .text-xl-start,
+body[dir='rtl'] .text-xxl-start {
     text-align: right !important;
 }
 
-body[dir='rtl'] .text-end {
+body[dir='rtl'] .text-end,
+body[dir='rtl'] .text-sm-end,
+body[dir='rtl'] .text-md-end,
+body[dir='rtl'] .text-lg-end,
+body[dir='rtl'] .text-xl-end,
+body[dir='rtl'] .text-xxl-end {
     text-align: left !important;
 }
 
@@ -67,4 +77,38 @@ body[dir='rtl'] .form-check .form-check-input {
     float: right !important;
     margin-left: 0 !important;
     margin-right: -1.5em !important;
+}
+
+/* Home 2 Hero RTL Fix */
+@media (min-width: 769px) {
+    body[dir='rtl'] .hero-2 {
+        background: linear-gradient(-90deg, #0f172a 35%, rgba(15, 23, 42, 0.3) 100%), url('../images/hero-2-bg.png') !important;
+        background-size: cover !important;
+        background-position: center !important;
+    }
+}
+
+body[dir='rtl'] .floating-badge {
+    right: auto !important;
+    left: 5% !important;
+}
+
+/* Delivery Zones Roadmap RTL Fix */
+body[dir='rtl'] .roadmap-item:nth-child(even) .roadmap-content {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+@media (max-width: 991px) {
+    body[dir='rtl'] .timeline-line,
+    body[dir='rtl'] .truck-path,
+    body[dir='rtl'] .roadmap-dot {
+        left: auto !important;
+        right: 20px !important;
+        transform: translateX(50%);
+    }
+    body[dir='rtl'] .roadmap-content {
+        margin-left: 0 !important;
+        margin-right: 60px !important;
+    }
 }

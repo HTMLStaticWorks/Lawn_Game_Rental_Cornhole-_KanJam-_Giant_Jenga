@@ -2,14 +2,14 @@ body[data-theme='dark'] {
     --primary-bg: #0f172a;
     --secondary-bg: #1e293b;
     --card-bg: #1e293b;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --border-color: rgba(6, 182, 212, 0.2);
-    --shadow-glow: rgba(6, 182, 212, 0.3);
+    --text-main: #fcfbf8;
+    --text-muted: #b5ac9d;
+    --border-color: rgba(250, 204, 21, 0.15);
+    --shadow-glow: rgba(250, 204, 21, 0.2);
 }
 
 body[data-theme='dark'] .navbar-custom {
-    background: rgba(15, 23, 42, 0.92);
+    background: rgba(15, 23, 42, 0.95);
     border-bottom: 1px solid var(--border-color);
     position: fixed;
     top: 0;
@@ -19,24 +19,24 @@ body[data-theme='dark'] .navbar-custom {
 }
 
 body[data-theme='dark'] .nav-link {
-    color: #f8fafc;
+    color: #fcfbf8;
 }
 
 body[data-theme='dark'] .nav-link:hover, 
 body[data-theme='dark'] .nav-link.active {
-    background: #334155;
+    background: #3a3324;
     color: var(--sunflower-yellow);
 }
 
 body[data-theme='dark'] .hero-content h1 {
-    background: linear-gradient(135deg, #fff 30%, var(--turquoise-splash));
+    background: linear-gradient(135deg, #fff 30%, var(--sunflower-yellow));
     -webkit-background-clip: text;
     background-clip: text;
 }
 
 body[data-theme='dark'] .social-icon {
-    background: #334155;
-    color: #f8fafc;
+    background: #3a3324;
+    color: #fcfbf8;
 }
 
 body[data-theme='dark'] .social-icon:hover {
@@ -45,7 +45,7 @@ body[data-theme='dark'] .social-icon:hover {
 }
 
 body[data-theme='dark'] .footer-links ul li a {
-    color: #94a3b8;
+    color: #b5ac9d;
 }
 
 body[data-theme='dark'] .footer-links ul li a:hover {
@@ -96,8 +96,8 @@ body[data-theme='dark'] .badge.bg-warning {
 }
 
 body[data-theme='dark'] .vibe-tag {
-    color: #f8fafc;
-    background: rgba(15, 23, 42, 0.4);
+    color: #fcfbf8;
+    background: rgba(15, 23, 42, 0.8);
 }
 
 body[data-theme='dark'] .vibe-card:hover .vibe-tag {
@@ -105,7 +105,21 @@ body[data-theme='dark'] .vibe-card:hover .vibe-tag {
     background: rgba(0,0,0,0.05);
 }
 
+body[data-theme='dark'] .navbar-brand,
+body[data-theme='dark'] .footer-logo,
 body[data-theme='dark'] .navbar-brand:hover,
-body[data-theme='dark'] .footer-logo:hover {
-    color: var(--text-main) !important;
+body[data-theme='dark'] .footer-logo:hover,
+body[data-theme='dark'] .navbar-brand span,
+body[data-theme='dark'] .footer-logo span {
+    color: var(--sky-orange) !important;
+}
+
+/* Zone Page Process Section Fixes */
+body[data-theme='dark'] .roadmap-content {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+}
+
+body[data-theme='dark'] .timeline-line {
+    background: rgba(255, 255, 255, 0.05);
 }

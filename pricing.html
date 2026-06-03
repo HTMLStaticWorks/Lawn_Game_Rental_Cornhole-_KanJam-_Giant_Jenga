@@ -17,6 +17,22 @@
     <link rel="stylesheet" href="assets/css/rtl.css">
     
     <style>
+        /* Force Accordion Colors to bypass cache/Bootstrap defaults */
+        .accordion-button {
+            color: #2a241f !important;
+        }
+        .accordion-button:not(.collapsed) {
+            color: #2a241f !important;
+            background-color: #fffdf5 !important;
+            font-weight: 600;
+        }
+        .accordion-button::after {
+            filter: brightness(0) !important;
+        }
+        .accordion-button:not(.collapsed)::after {
+            filter: brightness(0) !important;
+        }
+
         /* Section 1: Planner Perks */
         .planner-card {
             background: #0f172a;
@@ -121,6 +137,11 @@
             box-shadow: 0 30px 60px rgba(250, 204, 21, 0.15) !important;
             overflow: visible !important; /* Fix for global overflow: hidden */
         }
+        @media (max-width: 991px) {
+            .popular-card {
+                transform: scale(1);
+            }
+        }
         .popular-badge-new {
             position: absolute;
             top: -22px;
@@ -180,16 +201,16 @@
                 </ul>
                 <div class="d-flex align-items-center gap-3">
                     <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
-                    <button class="btn btn-festival btn-secondary-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
-                    <button id="theme-toggle" class="btn btn-outline-fest rounded-circle p-2"><i class="bi bi-moon-stars-fill"></i></button>
-                    <button id="rtl-toggle" class="btn btn-outline-fest px-2 py-1 small">RTL</button>
+                    <button class="btn btn-festival btn-outline-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
+                    <button id="rtl-toggle" class="btn btn-outline-fest nav-icon-btn fw-bold" style="font-size: 0.8rem;">RTL</button>
+                    <button id="theme-toggle" class="btn btn-outline-fest nav-icon-btn"><i class="bi bi-moon-stars-fill"></i></button>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Header -->
-    <header class="section-padding text-center" style="background: var(--secondary-bg); border-radius: 0 0 5rem 5rem;">
+    <header class="section-padding text-center" style="background: var(--secondary-bg);">
         <div class="container">
             <h1 class="display-3 fw-bold">Simple, Fun Pricing</h1>
             <p class="lead text-muted">Pick a package that fits your event vibe.</p>
@@ -203,7 +224,7 @@
                 <!-- Half Day -->
                 <div class="col-lg-4">
                     <div class="game-card text-center p-5">
-                        <div class="mb-4"><i class="bi bi-clock-history display-3 text-info"></i></div>
+                        <div class="mb-4"><i class="bi bi-clock-history display-3"></i></div>
                         <h4>Half-Day Blast</h4>
                         <h2 class="display-4 fw-bold mb-4">$89<small class="fs-6 text-muted">/ 4 Hours</small></h2>
                         <ul class="list-unstyled mb-5">
@@ -219,7 +240,7 @@
                 <div class="col-lg-4">
                     <div class="game-card popular-card text-center p-5">
                         <div class="popular-badge-new">Most Popular</div>
-                        <div class="mb-4"><i class="bi bi-heart-fill display-3 text-danger"></i></div>
+                        <div class="mb-4"><i class="bi bi-heart-fill display-3"></i></div>
                         <h4>Wedding Celebration</h4>
                         <h2 class="display-4 fw-bold mb-4">$199<small class="fs-6 text-muted">/ Full Day</small></h2>
                         <ul class="list-unstyled mb-5">
@@ -235,7 +256,7 @@
                 <!-- Corporate -->
                 <div class="col-lg-4">
                     <div class="game-card text-center p-5">
-                        <div class="mb-4"><i class="bi bi-building display-3 text-orange"></i></div>
+                        <div class="mb-4"><i class="bi bi-building display-3"></i></div>
                         <h4>Corporate Fun</h4>
                         <h2 class="display-4 fw-bold mb-4">$349<small class="fs-6 text-muted">/ Full Day</small></h2>
                         <ul class="list-unstyled mb-5">
@@ -255,19 +276,27 @@
     <section class="section-padding" style="background: var(--secondary-bg);">
         <div class="container">
             <div class="section-title">
-                <span>Questions?</span>
+                <span class="text-dark">Questions?</span>
                 <h2>Pricing FAQ</h2>
             </div>
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <div class="accordion accordion-flush" id="pricingFAQ">
+                    <div class="accordion accordion-flush" id="pricingFAQ" style="--bs-accordion-active-color: #212529; --bs-accordion-active-bg: #ffffff; --bs-accordion-btn-focus-box-shadow: none;">
                         <div class="accordion-item rounded-4 mb-3 border">
-                            <h2 class="accordion-header"><button class="accordion-button rounded-4" data-bs-toggle="collapse" data-bs-target="#f1">Is delivery included?</button></h2>
+                            <h2 class="accordion-header"><button class="accordion-button rounded-4 text-dark" style="color: #000000 !important; background-color: #ffffff !important;" data-bs-toggle="collapse" data-bs-target="#f1">Is delivery included?</button></h2>
                             <div id="f1" class="accordion-collapse collapse show"><div class="accordion-body">Yes, standard delivery is included within 15 miles of our warehouse. Small fees apply for longer distances.</div></div>
                         </div>
                         <div class="accordion-item rounded-4 mb-3 border">
-                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded-4" data-bs-toggle="collapse" data-bs-target="#f2">Can we keep games overnight?</button></h2>
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded-4 text-dark" style="color: #000000 !important; background-color: #ffffff !important;" data-bs-toggle="collapse" data-bs-target="#f2">Can we keep games overnight?</button></h2>
                             <div id="f2" class="accordion-collapse collapse"><div class="accordion-body">Absolutely! Overnight rentals are available for an additional $40 fee per order.</div></div>
+                        </div>
+                        <div class="accordion-item rounded-4 mb-3 border">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded-4 text-dark" style="color: #000000 !important; background-color: #ffffff !important;" data-bs-toggle="collapse" data-bs-target="#f3">What if it rains on the day of my event?</button></h2>
+                            <div id="f3" class="accordion-collapse collapse"><div class="accordion-body">We offer a flexible weather policy. If the forecast predicts heavy rain, you can reschedule your rental for another available date at no extra charge, provided you notify us at least 24 hours in advance.</div></div>
+                        </div>
+                        <div class="accordion-item rounded-4 mb-3 border">
+                            <h2 class="accordion-header"><button class="accordion-button collapsed rounded-4 text-dark" style="color: #000000 !important; background-color: #ffffff !important;" data-bs-toggle="collapse" data-bs-target="#f4">Do you set up the games for us?</button></h2>
+                            <div id="f4" class="accordion-collapse collapse"><div class="accordion-body">Yes! We handle all the heavy lifting. Our team will deliver, completely set up, and test all games before your event starts, then return to tear everything down when the party is over.</div></div>
                         </div>
                     </div>
                 </div>
@@ -292,7 +321,7 @@
                     </div>
                     <div class="col-lg-5 d-none d-lg-block">
                         <div class="text-center">
-                            <i class="bi bi-briefcase-fill text-warning" style="font-size: 10rem; opacity: 0.2;"></i>
+                            <img src="assets/images/event_planner_party.png" alt="Elegant Outdoor Event" class="img-fluid rounded-4 shadow-lg" style="object-fit: cover; height: 350px; width: 100%;">
                         </div>
                     </div>
                 </div>
