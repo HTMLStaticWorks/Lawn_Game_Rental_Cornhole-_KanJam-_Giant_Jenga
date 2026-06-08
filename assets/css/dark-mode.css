@@ -123,3 +123,107 @@ body[data-theme='dark'] .roadmap-content {
 body[data-theme='dark'] .timeline-line {
     background: rgba(255, 255, 255, 0.05);
 }
+
+/* ============================================
+   DARK MODE BRAND COLOR ENFORCEMENT
+   Remap all Bootstrap blue/teal/off-brand
+   utility classes to warm brand palette
+   (Sunflower Yellow + Sky Orange)
+   ============================================ */
+
+/* --- text-info → brand orange --- */
+body[data-theme='dark'] .text-info {
+    color: var(--sky-orange) !important;
+}
+
+/* --- text-primary → brand yellow --- */
+body[data-theme='dark'] .text-primary {
+    color: var(--sunflower-yellow) !important;
+}
+
+/* --- text colors → remap all status colors to yellow to remove unrelated colors --- */
+body[data-theme='dark'] .text-success,
+body[data-theme='dark'] .text-danger,
+body[data-theme='dark'] .text-warning {
+    color: var(--sunflower-yellow) !important;
+}
+
+/* --- bg-info → brand orange-tinted background --- */
+body[data-theme='dark'] .bg-info {
+    background-color: var(--sky-orange) !important;
+}
+
+/* --- backgrounds → brand yellow tones --- */
+body[data-theme='dark'] .bg-primary,
+body[data-theme='dark'] .bg-success,
+body[data-theme='dark'] .bg-danger,
+body[data-theme='dark'] .bg-warning {
+    background-color: var(--sunflower-yellow) !important;
+}
+body[data-theme='dark'] .bg-primary-subtle {
+    background-color: rgba(250, 204, 21, 0.15) !important;
+}
+body[data-theme='dark'] .text-primary {
+    color: var(--sunflower-yellow) !important;
+}
+
+/* --- borders → remap off-brand colored borders to brand colors --- */
+body[data-theme='dark'] .border-info {
+    border-color: rgba(250, 204, 21, 0.3) !important; /* same sunflower yellow as warning */
+}
+body[data-theme='dark'] .border-primary {
+    border-color: rgba(250, 204, 21, 0.3) !important; /* sunflower yellow with opacity */
+}
+body[data-theme='dark'] .border-danger,
+body[data-theme='dark'] .border-success {
+    border-color: rgba(250, 204, 21, 0.3) !important; /* same sunflower yellow */
+}
+
+/* --- badge bg-info → brand orange --- */
+body[data-theme='dark'] .badge.bg-info {
+    background-color: var(--sky-orange) !important;
+    color: #0f172a !important;
+}
+
+/* --- progress bars: remap info to orange, success/warning/danger to yellow --- */
+body[data-theme='dark'] .progress-bar.bg-info {
+    background-color: var(--sky-orange) !important;
+}
+body[data-theme='dark'] .progress-bar.bg-success,
+body[data-theme='dark'] .progress-bar.bg-danger,
+body[data-theme='dark'] .progress-bar.bg-warning {
+    background-color: var(--sunflower-yellow) !important;
+}
+
+/* --- btn-secondary-fest: remap teal+green gradient to yellow+orange --- */
+body[data-theme='dark'] .btn-secondary-fest {
+    background: linear-gradient(135deg, var(--sunflower-yellow), var(--sky-orange)) !important;
+    color: #0f172a !important;
+}
+
+/* --- form-select dark mode background fix --- */
+body[data-theme='dark'] .form-select {
+    background-color: var(--secondary-bg) !important;
+    color: var(--text-main) !important;
+    border-color: rgba(250, 204, 21, 0.35) !important;
+}
+
+/* --- icon circles that use bg-info --- */
+body[data-theme='dark'] [class*="bg-info"].rounded-circle,
+body[data-theme='dark'] [class*="bg-info"][class*="rounded-circle"] {
+    background-color: rgba(251, 146, 60, 0.2) !important;
+    color: var(--sky-orange) !important;
+}
+
+/* --- section labels (span.text-info) --- */
+body[data-theme='dark'] .section-title span.text-info,
+body[data-theme='dark'] span.text-info {
+    color: var(--sky-orange) !important;
+}
+
+/* --- modal headings that use text-info --- */
+body[data-theme='dark'] h5.text-info,
+body[data-theme='dark'] h4.text-info,
+body[data-theme='dark'] h3.text-info {
+    color: var(--sunflower-yellow) !important;
+}

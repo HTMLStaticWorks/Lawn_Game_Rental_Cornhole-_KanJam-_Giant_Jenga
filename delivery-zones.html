@@ -63,8 +63,8 @@
             height: 20px;
             background: var(--sunflower-yellow);
             border-radius: 50%;
-            border: 4px solid var(--secondary-bg);
-            box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2);
+            border: 2px solid var(--secondary-bg);
+            box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.18);
         }
 
         @media (max-width: 991px) {
@@ -154,7 +154,7 @@
             color: #64748b;
         }
         .hud-card:hover {
-            border-color: var(--sunflower-yellow);
+            border-color: rgba(250, 204, 21, 0.45);
             transform: translateY(-10px);
         }
         .hud-stat {
@@ -207,10 +207,10 @@
                     </li>
                 </ul>
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
-                    <button class="btn btn-festival btn-outline-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                     <button id="rtl-toggle" class="btn btn-outline-fest nav-icon-btn fw-bold" style="font-size: 0.8rem;">RTL</button>
                     <button id="theme-toggle" class="btn btn-outline-fest nav-icon-btn"><i class="bi bi-moon-stars-fill"></i></button>
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
+                    <button class="btn btn-festival btn-outline-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                 </div>
             </div>
         </div>

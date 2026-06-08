@@ -398,7 +398,6 @@ footer {
     visibility: hidden;
     transition: var(--transition);
     box-shadow: 0 10px 25px rgba(251, 146, 60, 0.3);
-    border: 2px solid white;
 }
 
 .back-to-top.show {
@@ -474,4 +473,124 @@ footer {
 .accordion-item {
     background-color: var(--card-bg);
     border-color: var(--border-color) !important;
+}
+
+/* ============================================
+   SUBTLE BORDERS — Global Cleanup
+   Replace heavy Bootstrap colored borders with
+   barely-visible, refined alternatives
+   ============================================ */
+
+/* Soften form inputs — replace hard yellow border */
+.form-control.border-warning,
+.form-select.border-warning,
+.input-group-text.border-warning {
+    border-color: rgba(250, 204, 21, 0.35) !important;
+    border-width: 1px !important;
+}
+.form-check-input.border-warning {
+    border-color: rgba(250, 204, 21, 0.45) !important;
+}
+
+/* Soften colored card/section borders */
+.border-warning {
+    border-color: rgba(250, 204, 21, 0.3) !important;
+}
+.border-info,
+.border-danger,
+.border-success {
+    border-color: rgba(250, 204, 21, 0.3) !important;
+}
+
+/* Remove thick border from how-it-works image */
+.border-5 {
+    border-width: 1px !important;
+}
+
+/* Soften btn-outline-fest border */
+.btn-outline-fest {
+    border-color: rgba(250, 204, 21, 0.5) !important;
+}
+
+/* Soften footer hr */
+hr.border-warning {
+    border-color: rgba(250, 204, 21, 0.15) !important;
+}
+
+/* Soften booking setup guide button border */
+.btn-setup-guide {
+    border-width: 1px !important;
+    border-color: rgba(250, 204, 21, 0.4) !important;
+}
+
+/* Soften popular-card highlight (pricing page) */
+.popular-card {
+    border-width: 1px !important;
+    border-color: rgba(250, 204, 21, 0.55) !important;
+}
+
+/* ============================================
+   LIGHT MODE BRAND COLOR ENFORCEMENT
+   Remap all Bootstrap blue/teal/off-brand
+   utility classes to warm brand palette
+   (Sunflower Yellow + Sky Orange)
+   ============================================ */
+
+/* --- text colors --- */
+.text-info {
+    color: var(--sky-orange) !important;
+}
+.text-primary,
+.text-success,
+.text-danger,
+.text-warning {
+    color: var(--sunflower-yellow) !important;
+}
+
+/* --- backgrounds --- */
+.bg-info {
+    background-color: var(--sky-orange) !important;
+}
+.bg-primary,
+.bg-success,
+.bg-danger,
+.bg-warning {
+    background-color: var(--sunflower-yellow) !important;
+}
+.bg-primary-subtle {
+    background-color: rgba(250, 204, 21, 0.15) !important;
+}
+
+/* --- badges and progress bars --- */
+.badge.bg-info {
+    background-color: var(--sky-orange) !important;
+    color: #0f172a !important;
+}
+.progress-bar.bg-info {
+    background-color: var(--sky-orange) !important;
+}
+.progress-bar.bg-success,
+.progress-bar.bg-danger,
+.progress-bar.bg-warning {
+    background-color: var(--sunflower-yellow) !important;
+}
+
+/* --- buttons and icons --- */
+.btn-secondary-fest {
+    background: linear-gradient(135deg, var(--sunflower-yellow), var(--sky-orange)) !important;
+    color: #0f172a !important;
+}
+[class*="bg-info"].rounded-circle,
+[class*="bg-info"][class*="rounded-circle"] {
+    background-color: rgba(251, 146, 60, 0.2) !important;
+    color: var(--sky-orange) !important;
+}
+.section-title span.text-info,
+span.text-info {
+    color: var(--sky-orange) !important;
+}
+h5.text-info,
+h4.text-info,
+h3.text-info {
+    color: var(--sunflower-yellow) !important;
 }

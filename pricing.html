@@ -74,7 +74,7 @@
             border-color: rgba(255,255,255,0.1);
         }
         .compare-card.premium {
-            border: 2px solid var(--sunflower-yellow);
+            border: 1px solid rgba(250, 204, 21, 0.4);
             box-shadow: 0 20px 50px rgba(250, 204, 21, 0.1);
         }
         .compare-card:hover {
@@ -131,7 +131,7 @@
         /* NEW: Most Popular Design */
         .popular-card {
             position: relative;
-            border: 2px solid var(--sunflower-yellow) !important;
+            border: 1px solid rgba(250, 204, 21, 0.5) !important;
             transform: scale(1.05);
             z-index: 10;
             box-shadow: 0 30px 60px rgba(250, 204, 21, 0.15) !important;
@@ -159,7 +159,6 @@
             white-space: nowrap;
             z-index: 100; /* Extremely high to stay on top */
             animation: badge-pulse 3s infinite ease-in-out;
-            border: 2px solid white;
             pointer-events: none; /* Don't block button clicks */
         }
         @keyframes badge-pulse {
@@ -200,10 +199,10 @@
                     </li>
                 </ul>
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
-                    <button class="btn btn-festival btn-outline-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                     <button id="rtl-toggle" class="btn btn-outline-fest nav-icon-btn fw-bold" style="font-size: 0.8rem;">RTL</button>
                     <button id="theme-toggle" class="btn btn-outline-fest nav-icon-btn"><i class="bi bi-moon-stars-fill"></i></button>
+                    <button class="btn btn-festival btn-primary-fest d-none d-lg-block" onclick="location.href='login.html'">Login</button>
+                    <button class="btn btn-festival btn-outline-fest d-none d-lg-block" onclick="location.href='booking.html'">Book Now</button>
                 </div>
             </div>
         </div>
